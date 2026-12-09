@@ -141,6 +141,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   aiEndpoint: 'https://api.openai.com/v1/chat/completions',
   aiModel: 'gpt-4o-mini',
   onboardingCompleted: false,
+  n4DeckAutoSeeded: false,
   xp: 0,
   unlockedBadges: [],
 };

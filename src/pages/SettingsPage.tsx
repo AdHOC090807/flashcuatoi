@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { RefreshCw, Volume2 } from 'lucide-react';
 import { db } from '@/db';
 import { resetAllData, updateSettings } from '@/db/actions';
-import { seedDatabaseIfEmpty, seedJapaneseSampleDeck } from '@/db/seed';
+import { seedDatabaseIfEmpty, seedJapaneseSampleDeck, seedMinnaN4Deck } from '@/db/seed';
 import {
   checkProxyHealth,
   getAvailableVoices,
@@ -590,6 +590,19 @@ export function SettingsPage() {
             }}
           >
             {t('settings.addJaSample')}
+          </Button>
+          <Button
+            variant="outline"
+            onClick={async () => {
+              const added = await seedMinnaN4Deck();
+              pushToast({
+                title: t('settings.addMinnaN4'),
+                description: added ? t('settings.minnaN4Added') : t('settings.minnaN4Exists'),
+                variant: added ? 'success' : 'default',
+              });
+            }}
+          >
+            {t('settings.addMinnaN4')}
           </Button>
           <Button variant="destructive" onClick={() => setConfirmReset(true)}>
             {t('settings.resetData')}

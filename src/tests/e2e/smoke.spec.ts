@@ -52,6 +52,15 @@ test.describe('LexiCards smoke tests', () => {
     await page.getByRole('link', { name: 'Typing' }).click();
     await expect(page.getByPlaceholder('e.g. たべる or taberu')).toBeVisible();
 
+    // Verify Minna no Nihongo N4 (Lessons 26–50) deck, lesson badges, and TTS button in Flip mode
+    await page.goto('/decks');
+    await expect(page.getByText('Minna no Nihongo N4 (Bài 26–50)', { exact: true })).toBeVisible();
+    await page.getByText('Minna no Nihongo N4 (Bài 26–50)', { exact: true }).click();
+    await expect(page.getByRole('link', { name: /Lesson 26/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Lesson 50/ })).toBeVisible();
+    await page.getByRole('link', { name: 'Flip Card' }).click();
+    await expect(page.getByRole('button', { name: 'Listen pronunciation' }).first()).toBeVisible();
+
     await page.goto('/kana');
     await expect(page.getByRole('heading', { name: 'Kana Trainer' })).toBeVisible();
     await expect(page.getByText('あ', { exact: true })).toBeVisible();

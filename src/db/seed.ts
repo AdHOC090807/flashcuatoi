@@ -1,7 +1,9 @@
 import { db, DEFAULT_SETTINGS } from '@/db';
+import { MINNA_N4_DECK_ID, MINNA_N4_TUPLES, buildMinnaN4Cards } from '@/db/minnaN4Data';
 import { createInitialSRSFields } from '@/features/srs/sm2';
 import type { Card, Deck, JapaneseWordType, VerbForms } from '@/types';
 
+export { MINNA_N4_DECK_ID };
 export const SAMPLE_DECK_ID = 'deck_essential_en_vi';
 export const SAMPLE_JA_DECK_ID = 'deck_essential_ja_vi';
 
@@ -583,6 +585,64 @@ export async function seedJapaneseSampleDeck(): Promise<boolean> {
   return true;
 }
 
+export async function seedMinnaN4Deck(): Promise<boolean> {
+  const now = Date.now();
+  const existingDeck = await db.decks.get(MINNA_N4_DECK_ID);
+  const allCards = buildMinnaN4Cards(MINNA_N4_TUPLES, now);
+  if (allCards.length === 0) return false;
+
+  if (!existingDeck) {
+    const n4Deck: Deck = {
+      id: MINNA_N4_DECK_ID,
+      name: 'Minna no Nihongo N4 (Bài 26–50)',
+      description:
+        'Trọn bộ 25 bài Minna no Nihongo N4 (từ Bài 26 đến Bài 50, ấn bản 2 mới nhất) kèm kana, kanji, romaji, chia thể động từ và phát âm tiếng Nhật.',
+      color: '#6366f1',
+      emoji: '🏯',
+      language: 'ja',
+      tags: ['japanese', 'minna-no-nihongo', 'n4', '2nd-edition'],
+      createdAt: now,
+      updatedAt: now,
+    };
+
+    await db.transaction('rw', db.decks, db.cards, async () => {
+      await db.decks.put(n4Deck);
+      await db.cards.bulkPut(allCards);
+    });
+    return true;
+  }
+
+  const existingIds = new Set(
+    (await db.cards.where('deckId').equals(MINNA_N4_DECK_ID).primaryKeys()) as string[]
+  );
+  const missingCards = allCards.filter((card) => !existingIds.has(card.id));
+  if (missingCards.length === 0) {
+    return false;
+  }
+
+  await db.transaction('rw', db.decks, db.cards, async () => {
+    await db.cards.bulkPut(missingCards);
+    await db.decks.update(MINNA_N4_DECK_ID, { updatedAt: now });
+  });
+  return true;
+}
+
+export async function ensureMinnaN4DeckAutoSeeded(): Promise<boolean> {
+  const settings = (await db.settings.get('default')) ?? DEFAULT_SETTINGS;
+  if (settings.n4DeckAutoSeeded) {
+    return false;
+  }
+
+  const seeded = await seedMinnaN4Deck();
+  await db.settings.put({
+    ...DEFAULT_SETTINGS,
+    ...settings,
+    id: 'default',
+    n4DeckAutoSeeded: true,
+  });
+  return seeded;
+}
+
 export async function seedDatabaseIfEmpty(): Promise<boolean> {
   const existingSettings = await db.settings.get('default');
   if (!existingSettings) {
@@ -591,6 +651,7 @@ export async function seedDatabaseIfEmpty(): Promise<boolean> {
 
   const deckCount = await db.decks.count();
   if (deckCount > 0) {
+    await ensureMinnaN4DeckAutoSeeded();
     return false;
   }
 
@@ -631,5 +692,6 @@ export async function seedDatabaseIfEmpty(): Promise<boolean> {
   });
 
   await seedJapaneseSampleDeck();
+  await ensureMinnaN4DeckAutoSeeded();
   return true;
 }

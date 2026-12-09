@@ -118,6 +118,7 @@ export interface UserSettings {
   aiEndpoint: string;
   aiModel: string;
   onboardingCompleted: boolean;
+  n4DeckAutoSeeded?: boolean;
   xp: number;
   unlockedBadges: string[];
 }
