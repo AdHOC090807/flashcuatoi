@@ -16,11 +16,12 @@ import {
   Plus,
   Repeat2,
   Search,
+  Shuffle,
   Sparkles,
   Trash2,
 } from 'lucide-react';
 import { db } from '@/db';
-import { deleteCards } from '@/db/actions';
+import { deleteCards, updateSettings } from '@/db/actions';
 import { getDeckCounts } from '@/features/srs/sm2';
 import { startOfDayMs } from '@/lib/utils';
 import { useToastStore } from '@/store/useToastStore';
@@ -51,7 +52,8 @@ export function DeckDetailPage() {
   const settings = useLiveQuery(() => db.settings.get('default'));
 
   const isJapanese = deck?.language === 'ja';
-  const showKanji = Boolean(settings?.showKanji);
+  const showKanji = Boolean(settings?.showKanji ?? true);
+  const shuffleByLesson = Boolean(settings?.shuffleByLesson);
 
   const [search, setSearch] = useState('');
   const [lessonFilter, setLessonFilter] = useState<string>('all');
@@ -238,8 +240,9 @@ export function DeckDetailPage() {
           <div className="flex flex-wrap gap-2">
             {studyModes.map((item) => {
               const Icon = item.icon;
+              const qs = shuffleByLesson ? '&shuffle=1' : '';
               return (
-                <Link key={item.mode} to={`/study/${deck.id}?mode=${item.mode}`}>
+                <Link key={item.mode} to={`/study/${deck.id}?mode=${item.mode}${qs}`}>
                   <Button
                     size="sm"
                     variant={item.mode === 'flip' ? 'default' : 'outline'}
@@ -251,6 +254,17 @@ export function DeckDetailPage() {
                 </Link>
               );
             })}
+            <Button
+              size="sm"
+              variant={shuffleByLesson ? 'default' : 'outline'}
+              disabled={cards.length === 0}
+              onClick={() => void updateSettings({ shuffleByLesson: !shuffleByLesson })}
+              title={t('study.shuffleByLessonHint')}
+              aria-pressed={shuffleByLesson}
+            >
+              <Shuffle className="h-3.5 w-3.5" />
+              <span>{t('study.shuffleByLesson')}</span>
+            </Button>
           </div>
         </CardContent>
       </UiCard>
@@ -301,7 +315,8 @@ export function DeckDetailPage() {
                 onClick={() => {
                   const from = lessonFrom || minLesson;
                   const to = Math.max(from, lessonTo || maxLesson);
-                  navigate(`/study/${deck.id}?mode=flip&lessonFrom=${from}&lessonTo=${to}`);
+                  const qs = shuffleByLesson ? '&shuffle=1' : '';
+                  navigate(`/study/${deck.id}?mode=flip&lessonFrom=${from}&lessonTo=${to}${qs}`);
                 }}
               >
                 <Play className="h-3.5 w-3.5" />
@@ -313,7 +328,7 @@ export function DeckDetailPage() {
             {lessonGroups.map((g) => (
               <Link
                 key={g.lessonNum}
-                to={`/study/${deck.id}?mode=flip&lessonFrom=${g.lessonNum}&lessonTo=${g.lessonNum}`}
+                to={`/study/${deck.id}?mode=flip&lessonFrom=${g.lessonNum}&lessonTo=${g.lessonNum}${shuffleByLesson ? '&shuffle=1' : ''}`}
                 className="rounded-xl border border-border p-3 transition hover:border-primary/60 hover:bg-accent/40"
               >
                 <div className="flex items-center justify-between text-sm font-semibold">

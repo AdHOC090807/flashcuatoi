@@ -8,7 +8,9 @@ import {
   Headphones,
   Keyboard,
   Layers,
+  RefreshCw,
   Repeat2,
+  Shuffle,
   Sparkles,
   Volume2,
 } from 'lucide-react';
@@ -56,6 +58,7 @@ export function StudyPage() {
   const mode: StudyMode = rawMode && VALID_MODES.includes(rawMode) ? rawMode : 'flip';
   const lessonFrom = searchParams.get('lessonFrom') ? Number(searchParams.get('lessonFrom')) : null;
   const lessonTo = searchParams.get('lessonTo') ? Number(searchParams.get('lessonTo')) : null;
+  const shuffleParam = searchParams.get('shuffle');
 
   const deck = useLiveQuery(
     async () => (deckId === 'all' ? undefined : db.decks.get(deckId)),
@@ -69,8 +72,10 @@ export function StudyPage() {
   const settings = useLiveQuery(() => db.settings.get('default'));
 
   const isJapanese = deck?.language === 'ja';
-  const showKanji = Boolean(settings?.showKanji);
+  const showKanji = Boolean(settings?.showKanji ?? true);
   const ttsAutoplay = Boolean(settings?.autoReadOnArrival ?? settings?.ttsAutoplay ?? true);
+  const shuffleByLesson =
+    shuffleParam !== null ? shuffleParam === '1' : Boolean(settings?.shuffleByLesson);
 
   const [direction, setDirection] = useState<StudyDirection>('term_to_meaning');
   const [sessionQueue, setSessionQueue] = useState<Card[] | null>(null);
@@ -86,6 +91,7 @@ export function StudyPage() {
   const [undoStack, setUndoStack] = useState<SessionUndoEntry[]>([]);
   const [enteringFromDirection, setEnteringFromDirection] = useState<SwipeDirection | null>(null);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
+  const [queueNonce, setQueueNonce] = useState(0);
   const undoBusyRef = useRef(false);
   const cardShownAtRef = useRef<number>(Date.now());
 
@@ -116,7 +122,7 @@ export function StudyPage() {
     );
   }, [rawCards]);
 
-  const initQueue = async (forceAll: boolean) => {
+  const initQueue = async (forceAll: boolean, shuffleOverride?: boolean) => {
     if (!deckCards || !settings) return;
     const todayStart = startOfDayMs();
     const todaysLogs = await db.reviewLogs.where('reviewedAt').aboveOrEqual(todayStart).toArray();
@@ -124,14 +130,17 @@ export function StudyPage() {
       todaysLogs.filter((l) => l.previousInterval === 0).map((l) => l.cardId)
     ).size;
 
+    const useShuffle = shuffleOverride !== undefined ? shuffleOverride : shuffleByLesson;
     const queue = buildStudyQueue(
       deckCards,
       newStudiedToday,
       settings.dailyNewLimit,
       Date.now(),
-      forceAll || mode === 'conjugation' || (lessonFrom !== null && lessonTo !== null)
+      forceAll || mode === 'conjugation' || (lessonFrom !== null && lessonTo !== null),
+      { shuffleByLesson: useShuffle }
     );
     setSessionQueue(queue);
+    setQueueNonce((n) => n + 1);
     setCurrentIndex(0);
     setCompleted(false);
     setUndoStack([]);
@@ -160,10 +169,29 @@ export function StudyPage() {
     const nextParams: Record<string, string> = { mode: nextMode };
     if (lessonFrom !== null) nextParams.lessonFrom = String(lessonFrom);
     if (lessonTo !== null) nextParams.lessonTo = String(lessonTo);
+    if (shuffleByLesson) nextParams.shuffle = '1';
     setSearchParams(nextParams);
     setSessionQueue(null);
     setUndoStack([]);
     setEnteringFromDirection(null);
+  };
+
+  const handleToggleShuffle = async () => {
+    const nextShuffle = !shuffleByLesson;
+    await updateSettings({ shuffleByLesson: nextShuffle });
+    const nextParams: Record<string, string> = { mode };
+    if (lessonFrom !== null) nextParams.lessonFrom = String(lessonFrom);
+    if (lessonTo !== null) nextParams.lessonTo = String(lessonTo);
+    if (nextShuffle) nextParams.shuffle = '1';
+    setSearchParams(nextParams, { replace: true });
+    await initQueue(practiceAll, nextShuffle);
+  };
+
+  const handleReshuffle = async () => {
+    if (!shuffleByLesson) {
+      await updateSettings({ shuffleByLesson: true });
+    }
+    await initQueue(practiceAll, true);
   };
 
   const handleUndo = async () => {
@@ -367,54 +395,96 @@ export function StudyPage() {
         </div>
       </div>
 
-      {/* Study direction (JA) & auto-read controls */}
-      {['flip', 'quiz', 'typing'].includes(mode) && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs">
-          {isJapanese ? (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-medium text-muted-foreground">{t('japanese.direction')}:</span>
-              {(
-                [
-                  { id: 'term_to_meaning', label: t('japanese.dirKanaToVi') },
-                  { id: 'meaning_to_term', label: t('japanese.dirViToKana') },
-                  { id: 'listen_to_term', label: t('japanese.dirListenToKana') },
-                ] as const
-              ).map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setDirection(opt.id)}
-                  className={cn(
-                    'rounded-md px-2.5 py-1 font-medium transition',
-                    direction === opt.id
-                      ? 'bg-primary/15 text-primary'
-                      : 'text-muted-foreground hover:bg-accent'
-                  )}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <span className="text-muted-foreground">{t('settings.ttsAutoplay')}</span>
+      {/* Study direction (JA), Kanji, Random (by lesson), & auto-read controls */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs">
+        {isJapanese && ['flip', 'quiz', 'typing'].includes(mode) ? (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-medium text-muted-foreground">{t('japanese.direction')}:</span>
+            {(
+              [
+                { id: 'term_to_meaning', label: t('japanese.dirKanaToVi') },
+                { id: 'meaning_to_term', label: t('japanese.dirViToKana') },
+                { id: 'listen_to_term', label: t('japanese.dirListenToKana') },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setDirection(opt.id)}
+                className={cn(
+                  'rounded-md px-2.5 py-1 font-medium transition',
+                  direction === opt.id
+                    ? 'bg-primary/15 text-primary'
+                    : 'text-muted-foreground hover:bg-accent'
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <span className="text-muted-foreground">
+            {isJapanese ? '日本語' : t('settings.ttsAutoplay')}
+          </span>
+        )}
+
+        <div className="ml-auto flex flex-wrap items-center gap-1.5">
+          {isJapanese && (
+            <Button
+              size="sm"
+              variant={showKanji ? 'default' : 'outline'}
+              onClick={() => void updateSettings({ showKanji: !showKanji })}
+              aria-pressed={showKanji}
+              className="h-7 px-2.5 text-xs"
+            >
+              <span>Kanji + Furigana</span>
+            </Button>
           )}
 
           <Button
             size="sm"
-            variant={ttsAutoplay ? 'default' : 'outline'}
-            onClick={() =>
-              void updateSettings({
-                autoReadOnArrival: !ttsAutoplay,
-                ttsAutoplay: !ttsAutoplay,
-              })
-            }
-            className="ml-auto h-7 px-2.5 text-xs"
+            variant={shuffleByLesson ? 'default' : 'outline'}
+            onClick={() => void handleToggleShuffle()}
+            title={t('study.shuffleByLessonHint')}
+            aria-pressed={shuffleByLesson}
+            className="h-7 px-2.5 text-xs"
           >
-            <Volume2 className="h-3.5 w-3.5" />
-            <span>{t('japanese.autoplay')}</span>
+            <Shuffle className="h-3.5 w-3.5" />
+            <span>{t('study.shuffleByLesson')}</span>
           </Button>
+
+          {shuffleByLesson && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => void handleReshuffle()}
+              aria-label={t('study.reshuffle')}
+              title={t('study.reshuffle')}
+              className="h-7 px-2 text-xs"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+            </Button>
+          )}
+
+          {['flip', 'quiz', 'typing'].includes(mode) && (
+            <Button
+              size="sm"
+              variant={ttsAutoplay ? 'default' : 'outline'}
+              onClick={() =>
+                void updateSettings({
+                  autoReadOnArrival: !ttsAutoplay,
+                  ttsAutoplay: !ttsAutoplay,
+                })
+              }
+              aria-pressed={ttsAutoplay}
+              className="h-7 px-2.5 text-xs"
+            >
+              <Volume2 className="h-3.5 w-3.5" />
+              <span>{t('japanese.autoplay')}</span>
+            </Button>
+          )}
         </div>
-      )}
+      </div>
 
       {/* Progress Bar & Counters */}
       {sessionQueue.length > 0 && mode !== 'match' && (
@@ -473,6 +543,7 @@ export function StudyPage() {
         </div>
       ) : mode === 'match' ? (
         <MatchingMode
+          key={`match-${queueNonce}`}
           cards={sessionQueue}
           isJapanese={isJapanese}
           showKanji={showKanji}

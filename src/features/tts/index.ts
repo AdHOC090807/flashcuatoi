@@ -452,6 +452,11 @@ export async function playTTS(text: string, options: TTSOptions = {}): Promise<T
     return { usedProvider: 'none', fallbackUsed: false };
   }
 
+  if (debounceTimer) {
+    clearTimeout(debounceTimer);
+    debounceTimer = null;
+  }
+
   if (activeController) {
     activeController.abort();
   }

@@ -191,6 +191,101 @@ export function getDisplayKana(card: Pick<Card, 'term' | 'kana'>): string {
   return (card.kana || card.term).trim();
 }
 
+export interface FuriganaSegment {
+  text: string;
+  furigana?: string;
+}
+
+function kataToHiraPreserveLength(input: string): string {
+  let out = '';
+  for (const ch of input) {
+    const code = ch.codePointAt(0) ?? 0;
+    out += code >= 0x30a1 && code <= 0x30f6 ? String.fromCodePoint(code - 0x60) : ch;
+  }
+  return out;
+}
+
+/**
+ * Align a kanji compound (e.g. "食べます", "忘れ物", "お土産") with its kana reading
+ * ("たべます", "わすれもの", "おみやげ") so furigana appears strictly above kanji blocks
+ * rather than stretching across okurigana/hiragana prefixes.
+ */
+export function segmentKanjiFurigana(kanji: string, kana: string): FuriganaSegment[] {
+  const cleanKanji = kanji.trim();
+  const cleanKana = kana.trim();
+
+  if (!cleanKanji || !cleanKana) {
+    return [{ text: cleanKana || cleanKanji }];
+  }
+
+  const tokens: Array<{ isKanji: boolean; text: string }> = [];
+  const tokenRegex = /([\u4E00-\u9FAF\u3400-\u4DBF々]+)|([^\u4E00-\u9FAF\u3400-\u4DBF々]+)/g;
+  let match: RegExpExecArray | null;
+  while ((match = tokenRegex.exec(cleanKanji)) !== null) {
+    if (match[1]) {
+      tokens.push({ isKanji: true, text: match[1] });
+    } else if (match[2]) {
+      tokens.push({ isKanji: false, text: match[2] });
+    }
+  }
+
+  if (tokens.length === 0) {
+    return [{ text: cleanKanji, furigana: cleanKana }];
+  }
+
+  const hasKanjiToken = tokens.some((t) => t.isKanji);
+  if (!hasKanjiToken) {
+    return [{ text: cleanKanji }];
+  }
+
+  const hasKanaAnchor = tokens.some((t) => !t.isKanji);
+  if (!hasKanaAnchor) {
+    return [{ text: cleanKanji, furigana: cleanKana }];
+  }
+
+  const normKana = kataToHiraPreserveLength(cleanKana);
+  const normKanaChars = Array.from(normKana);
+  const rawKanaChars = Array.from(cleanKana);
+
+  function backtrack(tokenIndex: number, kanaCharIndex: number): FuriganaSegment[] | null {
+    if (tokenIndex === tokens.length) {
+      return kanaCharIndex === normKanaChars.length ? [] : null;
+    }
+
+    const token = tokens[tokenIndex];
+    if (!token.isKanji) {
+      const literalChars = Array.from(kataToHiraPreserveLength(token.text));
+      if (kanaCharIndex + literalChars.length > normKanaChars.length) {
+        return null;
+      }
+      for (let i = 0; i < literalChars.length; i++) {
+        if (normKanaChars[kanaCharIndex + i] !== literalChars[i]) {
+          return null;
+        }
+      }
+      const rest = backtrack(tokenIndex + 1, kanaCharIndex + literalChars.length);
+      return rest ? [{ text: token.text }, ...rest] : null;
+    }
+
+    const kanjiLen = Array.from(token.text).length;
+    for (let end = kanaCharIndex + kanjiLen; end <= normKanaChars.length; end++) {
+      const rest = backtrack(tokenIndex + 1, end);
+      if (rest) {
+        return [
+          {
+            text: token.text,
+            furigana: rawKanaChars.slice(kanaCharIndex, end).join(''),
+          },
+          ...rest,
+        ];
+      }
+    }
+    return null;
+  }
+
+  return backtrack(0, 0) ?? [{ text: cleanKanji, furigana: cleanKana }];
+}
+
 /**
  * Select Japanese quiz distractors prioritizing same wordType and similar kana length.
  */

@@ -365,6 +365,76 @@ describe('SwipeableCard + FlipCardMode + Undo integration', () => {
     autoReadSpy.mockRestore();
   });
 
+  it('auto-reads when flipping card to back, and waits until flip in meaning_to_term mode', async () => {
+    const arrivalSpy = vi.spyOn(tts, 'debouncedPlayTTS').mockImplementation(() => {});
+    const flipSpy = vi
+      .spyOn(tts, 'playTTS')
+      .mockResolvedValue({ usedProvider: 'static_audio', fallbackUsed: false });
+
+    const jaCard = makeSampleCard({
+      id: 'card_ja_flip',
+      term: 'たべる',
+      kana: 'たべる',
+      kanji: '食べる',
+      meaning: 'ăn',
+    });
+
+    const { rerender } = render(
+      <FlipCardMode
+        card={jaCard}
+        isJapanese={true}
+        direction="term_to_meaning"
+        ttsAutoplay={true}
+        canGoPrev={false}
+        canGoNext={false}
+        onPrev={vi.fn()}
+        onNext={vi.fn()}
+        onRate={vi.fn()}
+      />
+    );
+
+    expect(arrivalSpy).toHaveBeenCalledWith(
+      'たべる',
+      expect.objectContaining({ cardId: 'card_ja_flip', lang: 'ja-JP' })
+    );
+
+    // Flipping front -> back synchronously reads card pronunciation
+    fireEvent.click(screen.getByRole('button', { name: 'Show Answer' }));
+    expect(flipSpy).toHaveBeenCalledWith(
+      'たべる',
+      expect.objectContaining({ cardId: 'card_ja_flip', lang: 'ja-JP' })
+    );
+
+    arrivalSpy.mockClear();
+    flipSpy.mockClear();
+
+    // In meaning_to_term mode: arrival does not spoil the Japanese word; flipping reveals & reads it
+    rerender(
+      <FlipCardMode
+        card={{ ...jaCard, id: 'card_ja_flip_2' }}
+        activeCardKey="card_ja_flip_2#0"
+        isJapanese={true}
+        direction="meaning_to_term"
+        ttsAutoplay={true}
+        canGoPrev={false}
+        canGoNext={false}
+        onPrev={vi.fn()}
+        onNext={vi.fn()}
+        onRate={vi.fn()}
+      />
+    );
+    expect(arrivalSpy).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show Answer' }));
+    expect(flipSpy).toHaveBeenCalledWith(
+      'たべる',
+      expect.objectContaining({ cardId: 'card_ja_flip_2', lang: 'ja-JP' })
+    );
+
+    arrivalSpy.mockRestore();
+    flipSpy.mockRestore();
+  });
+
   it('prevents native touchmove page scroll while dragging card on iOS/iPadOS', async () => {
     render(
       <FlipCardMode

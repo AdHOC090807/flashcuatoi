@@ -1,4 +1,4 @@
-import { getDisplayKana } from '@/features/japanese';
+import { getDisplayKana, segmentKanjiFurigana } from '@/features/japanese';
 import { cn } from '@/lib/utils';
 import type { Card } from '@/types';
 
@@ -8,17 +8,28 @@ interface JapaneseTermProps {
   className?: string;
 }
 
-export function JapaneseTerm({ card, showKanji = false, className }: JapaneseTermProps) {
+export function JapaneseTerm({ card, showKanji = true, className }: JapaneseTermProps) {
   const kana = getDisplayKana(card);
 
   if (showKanji && card.kanji?.trim()) {
+    const segments = segmentKanjiFurigana(card.kanji, kana);
     return (
-      <ruby lang="ja" className={cn('font-jp', className)}>
-        {card.kanji.trim()}
-        <rp>(</rp>
-        <rt className="text-[0.52em] font-normal text-muted-foreground">{kana}</rt>
-        <rp>)</rp>
-      </ruby>
+      <span lang="ja" className={cn('font-jp inline-block leading-[1.85]', className)}>
+        {segments.map((seg, idx) =>
+          seg.furigana ? (
+            <ruby key={`${seg.text}-${idx}`}>
+              {seg.text}
+              <rp>(</rp>
+              <rt className="text-[0.52em] font-normal leading-none text-muted-foreground select-none">
+                {seg.furigana}
+              </rt>
+              <rp>)</rp>
+            </ruby>
+          ) : (
+            <span key={`${seg.text}-${idx}`}>{seg.text}</span>
+          )
+        )}
+      </span>
     );
   }
 

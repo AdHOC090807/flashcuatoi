@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ChevronLeft, ChevronRight, RotateCcw, RotateCw } from 'lucide-react';
 import { db } from '@/db';
-import { debouncedPlayTTS, resolveTTSProvider, stopSpeaking } from '@/features/tts';
+import { debouncedPlayTTS, playTTS, resolveTTSProvider, stopSpeaking } from '@/features/tts';
 import { getDisplayKana } from '@/features/japanese';
 import { RATING_TO_DIRECTION, type SwipeDirection } from '@/features/study/swipeDecision';
 import { Button } from '@/components/ui/Button';
@@ -207,7 +207,7 @@ export function FlipCardMode({
   cardIndex = 0,
   totalCards = 1,
   isJapanese = false,
-  showKanji = false,
+  showKanji = true,
   direction = 'term_to_meaning',
   ttsAutoplay = false,
   canGoPrev,
@@ -226,6 +226,7 @@ export function FlipCardMode({
   const commandSeqRef = useRef(0);
   const hadInteractionRef = useRef(false);
   const lastSpokenCardKeyRef = useRef<string | null>(null);
+  const flippedRef = useRef(false);
 
   const [flipped, setFlipped] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -245,6 +246,7 @@ export function FlipCardMode({
   const spokenTerm = isJapanese ? getDisplayKana(card) : card.term;
 
   useEffect(() => {
+    flippedRef.current = false;
     setFlipped(false);
     setLockedNotice(false);
     setIsAnimating(false);
@@ -266,12 +268,18 @@ export function FlipCardMode({
     };
   }, [resolvedActiveKey, card.id]);
 
-  // Auto-read whenever arriving at a card (works for both EN & JA decks)
+  // Auto-read whenever arriving at a card (skip front auto-read in meaning->term so answer stays hidden until flipped)
   useEffect(() => {
-    const shouldAutoRead = Boolean(ttsAutoplay || direction === 'listen_to_term');
-    if (!shouldAutoRead) return;
-    if (lastSpokenCardKeyRef.current === resolvedActiveKey) return;
-    lastSpokenCardKeyRef.current = resolvedActiveKey;
+    const shouldAutoRead = Boolean(
+      direction !== 'meaning_to_term' && (ttsAutoplay || direction === 'listen_to_term')
+    );
+    if (!shouldAutoRead) {
+      lastSpokenCardKeyRef.current = null;
+      return;
+    }
+    const triggerKey = `${resolvedActiveKey}|${direction}|1`;
+    if (lastSpokenCardKeyRef.current === triggerKey) return;
+    lastSpokenCardKeyRef.current = triggerKey;
 
     debouncedPlayTTS(spokenTerm, {
       cardId: card.id,
@@ -290,8 +298,24 @@ export function FlipCardMode({
   const toggleFlip = useCallback(() => {
     hadInteractionRef.current = true;
     setLockedNotice(false);
-    setFlipped((f) => !f);
-  }, []);
+    const nextFlipped = !flippedRef.current;
+    flippedRef.current = nextFlipped;
+    setFlipped(nextFlipped);
+
+    if (nextFlipped && (ttsAutoplay || direction === 'listen_to_term')) {
+      void playTTS(spokenTerm, {
+        cardId: card.id,
+        voiceURI: settings?.ttsVoiceURI,
+        lang: ttsLang,
+        rate: settings?.ttsRate ?? 1.0,
+        audioUrl: card.audioUrl,
+        provider: resolveTTSProvider(settings),
+        elevenLabsApiKey: settings?.elevenLabsApiKey,
+        elevenLabsVoiceId: settings?.elevenLabsVoiceId,
+        elevenLabsModel: settings?.elevenLabsModel,
+      });
+    }
+  }, [card.audioUrl, card.id, direction, settings, spokenTerm, ttsAutoplay, ttsLang]);
 
   const triggerAnimatedSwipe = useCallback(
     (swipeDir: SwipeDirection) => {

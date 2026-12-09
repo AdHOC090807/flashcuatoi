@@ -8,7 +8,10 @@ import {
   kanaToRomaji,
   normalizeJapaneseForComparison,
   pickJapaneseQuizDistractors,
+  segmentKanjiFurigana,
 } from '@/features/japanese';
+import { MINNA_N4_TUPLES, buildMinnaN4Cards } from '@/db/minnaN4Data';
+import { buildJapaneseSampleCards } from '@/db/seed';
 import { buildJapanesePresetMapping } from '@/features/import-export';
 import { createInitialSRSFields } from '@/features/srs/sm2';
 import { JapaneseTerm } from '@/components/cards/JapaneseTerm';
@@ -105,16 +108,56 @@ describe('Japanese romaji <-> kana & tolerant matching', () => {
   });
 });
 
-describe('Kanji hidden by default', () => {
-  it('hides kanji when showKanji is false (default) and renders ruby furigana when true', () => {
+describe('Kanji with per-kanji furigana shown by default', () => {
+  it('aligns furigana cleanly above kanji segments without stretching over okurigana', () => {
+    expect(segmentKanjiFurigana('食べます', 'たべます')).toEqual([
+      { text: '食', furigana: 'た' },
+      { text: 'べます' },
+    ]);
+    expect(segmentKanjiFurigana('お土産', 'おみやげ')).toEqual([
+      { text: 'お' },
+      { text: '土産', furigana: 'みやげ' },
+    ]);
+    expect(segmentKanjiFurigana('忘れ物', 'わすれもの')).toEqual([
+      { text: '忘', furigana: 'わす' },
+      { text: 'れ' },
+      { text: '物', furigana: 'もの' },
+    ]);
+    expect(segmentKanjiFurigana('お祝い', 'おいわい')).toEqual([
+      { text: 'お' },
+      { text: '祝', furigana: 'いわ' },
+      { text: 'い' },
+    ]);
+    expect(segmentKanjiFurigana('日本語', 'にほんご')).toEqual([
+      { text: '日本語', furigana: 'にほんご' },
+    ]);
+  });
+
+  it('produces valid furigana segmentation for every kanji card in N5 and N4 decks', () => {
+    const allKanjiCards = [
+      ...buildJapaneseSampleCards(),
+      ...buildMinnaN4Cards(MINNA_N4_TUPLES),
+    ].filter((c) => Boolean(c.kanji?.trim()));
+
+    expect(allKanjiCards.length).toBeGreaterThan(700);
+    for (const card of allKanjiCards) {
+      const segs = segmentKanjiFurigana(card.kanji!, card.kana || card.term);
+      expect(segs.length).toBeGreaterThan(0);
+      expect(segs.map((s) => s.text).join('')).toBe(card.kanji!.trim());
+      expect(segs.some((s) => Boolean(s.furigana))).toBe(true);
+    }
+  });
+
+  it('shows kanji + ruby furigana by default and hides kanji when showKanji is false', () => {
     const card = makeJaCard();
     const { rerender } = render(<JapaneseTerm card={card} />);
-    expect(screen.getByText('たべる')).toBeInTheDocument();
-    expect(screen.queryByText('食べる')).not.toBeInTheDocument();
+    expect(screen.getByText('食')).toBeInTheDocument();
+    expect(screen.getByText('た').tagName.toLowerCase()).toBe('rt');
+    expect(screen.getByText('べる')).toBeInTheDocument();
 
-    rerender(<JapaneseTerm card={card} showKanji={true} />);
-    expect(screen.getByText('食べる')).toBeInTheDocument();
-    expect(screen.getByText('たべる').tagName.toLowerCase()).toBe('rt');
+    rerender(<JapaneseTerm card={card} showKanji={false} />);
+    expect(screen.getByText('たべる')).toBeInTheDocument();
+    expect(screen.queryByText('食')).not.toBeInTheDocument();
   });
 });
 

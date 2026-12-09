@@ -166,20 +166,71 @@ export function getDeckCounts(
   };
 }
 
+export interface BuildStudyQueueOptions {
+  shuffleByLesson?: boolean;
+  randomFn?: () => number;
+}
+
+export function shuffleArray<T>(items: T[], randomFn: () => number = Math.random): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(randomFn() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/**
+ * Randomize card order within each lesson group individually (preserving lesson order,
+ * never mixing words across different lessons).
+ */
+export function shuffleCardsByLesson(cards: Card[], randomFn: () => number = Math.random): Card[] {
+  if (cards.length <= 1) return [...cards];
+
+  const buckets = new Map<number, Card[]>();
+  const NO_LESSON_KEY = Number.MAX_SAFE_INTEGER;
+
+  for (const card of cards) {
+    const key =
+      typeof card.lesson === 'number' && Number.isFinite(card.lesson) ? card.lesson : NO_LESSON_KEY;
+    const group = buckets.get(key);
+    if (group) {
+      group.push(card);
+    } else {
+      buckets.set(key, [card]);
+    }
+  }
+
+  const sortedLessons = Array.from(buckets.keys()).sort((a, b) => a - b);
+  const result: Card[] = [];
+  for (const lessonNum of sortedLessons) {
+    const group = buckets.get(lessonNum);
+    if (group) {
+      result.push(...shuffleArray(group, randomFn));
+    }
+  }
+  return result;
+}
+
 /**
  * Build today's ordered study queue:
  * 1. Due learning cards (earliest dueDate first)
  * 2. Due review cards (earliest dueDate first)
  * 3. New cards up to remaining daily new-card quota (oldest createdAt first)
+ * When `shuffleByLesson` is enabled, cards are randomized strictly inside each lesson group.
  */
 export function buildStudyQueue(
   cards: Card[],
   newStudiedToday: number,
   dailyNewLimit: number,
   now: number = Date.now(),
-  includeAllFallback = false
+  includeAllFallback = false,
+  options?: BuildStudyQueueOptions
 ): Card[] {
+  const shuffleByLesson = Boolean(options?.shuffleByLesson);
+  const randomFn = options?.randomFn ?? Math.random;
   const endToday = endOfDayMs(now);
+
   const learning = cards
     .filter((c) => c.status === 'learning' && c.dueDate <= endToday)
     .sort((a, b) => a.dueDate - b.dueDate);
@@ -189,17 +240,24 @@ export function buildStudyQueue(
     .sort((a, b) => a.dueDate - b.dueDate);
 
   const remainingNewQuota = Math.max(0, dailyNewLimit - newStudiedToday);
-  const newCards = cards
+  const sortedNew = cards
     .filter((c) => c.status === 'new')
-    .sort((a, b) => a.createdAt - b.createdAt)
-    .slice(0, remainingNewQuota);
+    .sort((a, b) => a.createdAt - b.createdAt);
+
+  const newCards = (shuffleByLesson ? shuffleCardsByLesson(sortedNew, randomFn) : sortedNew).slice(
+    0,
+    remainingNewQuota
+  );
 
   const queue = [...learning, ...dueReviews, ...newCards];
 
   if (queue.length === 0 && includeAllFallback) {
-    return [...cards].sort((a, b) => a.dueDate - b.dueDate);
+    return shuffleByLesson
+      ? shuffleCardsByLesson(cards, randomFn)
+      : [...cards].sort((a, b) => a.dueDate - b.dueDate);
   }
-  return queue;
+
+  return shuffleByLesson ? shuffleCardsByLesson(queue, randomFn) : queue;
 }
 
 /**

@@ -8,6 +8,7 @@ import {
   MIN_EASE_FACTOR,
   MINUTE_MS,
   previewIntervalLabels,
+  shuffleCardsByLesson,
 } from '@/features/srs/sm2';
 import { isTolerantMatch, normalizeText } from '@/lib/utils';
 import type { Card } from '@/types';
@@ -123,6 +124,49 @@ describe('SM-2 spaced repetition engine', () => {
 
     const queue = buildStudyQueue(cards, 0, 1, now);
     expect(queue.map((c) => c.id)).toEqual(['learn1', 'due1', 'new1']);
+  });
+
+  it('shuffles cards within each lesson independently without mixing lessons together', () => {
+    const l26 = Array.from({ length: 6 }, (_, i) =>
+      makeCard({
+        id: `l26_${i + 1}`,
+        lesson: 26,
+        status: 'new',
+        createdAt: now + i,
+      })
+    );
+    const l27 = Array.from({ length: 6 }, (_, i) =>
+      makeCard({
+        id: `l27_${i + 1}`,
+        lesson: 27,
+        status: 'new',
+        createdAt: now + 100 + i,
+      })
+    );
+    const all = [...l27, ...l26];
+
+    // Deterministic seeded PRNG so shuffle order differs from input order cleanly
+    let seed = 42;
+    const seededRandom = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+
+    const shuffled = shuffleCardsByLesson(all, seededRandom);
+    expect(shuffled.slice(0, 6).every((c) => c.lesson === 26)).toBe(true);
+    expect(shuffled.slice(6, 12).every((c) => c.lesson === 27)).toBe(true);
+    expect(shuffled.slice(0, 6).map((c) => c.id)).not.toEqual(l26.map((c) => c.id));
+    expect(shuffled.slice(6, 12).map((c) => c.id)).not.toEqual(l27.map((c) => c.id));
+
+    // When capped by dailyNewLimit, shuffleByLesson samples randomly within Lesson 26 rather than picking only textbook #1..#3
+    seed = 99;
+    const queueCapped = buildStudyQueue(l26, 0, 3, now, false, {
+      shuffleByLesson: true,
+      randomFn: seededRandom,
+    });
+    expect(queueCapped).toHaveLength(3);
+    expect(queueCapped.every((c) => c.lesson === 26)).toBe(true);
+    expect(queueCapped.map((c) => c.id)).not.toEqual(['l26_1', 'l26_2', 'l26_3']);
   });
 
   it('provides human-readable interval previews for all 4 ratings', () => {

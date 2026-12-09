@@ -45,21 +45,28 @@ test.describe('LexiCards smoke tests', () => {
     await expect(page.getByText('Beginner Japanese → Vietnamese', { exact: true })).toBeVisible();
     await page.getByText('Beginner Japanese → Vietnamese', { exact: true }).click();
     await expect(page.getByText('Lessons', { exact: true })).toBeVisible();
-    // Kanji should be hidden by default
-    await expect(page.getByText('たべる')).toBeVisible();
-    await expect(page.getByText('食べる')).toHaveCount(0);
+    // Kanji + furigana should be enabled by default
+    await expect(page.locator('ruby', { hasText: '食' }).first()).toBeVisible();
+    await expect(page.locator('ruby rt', { hasText: 'た' }).first()).toBeVisible();
 
     await page.getByRole('link', { name: 'Typing' }).click();
     await expect(page.getByPlaceholder('e.g. たべる or taberu')).toBeVisible();
 
-    // Verify Minna no Nihongo N4 (Lessons 26–50) deck, lesson badges, and TTS button in Flip mode
+    // Verify Minna no Nihongo N4 (Lessons 26–50) deck, lesson badges, per-lesson random toggle, and TTS button in Flip mode
     await page.goto('/decks');
     await expect(page.getByText('Minna no Nihongo N4 (Bài 26–50)', { exact: true })).toBeVisible();
     await page.getByText('Minna no Nihongo N4 (Bài 26–50)', { exact: true }).click();
     await expect(page.getByRole('link', { name: /Lesson 26/ })).toBeVisible();
     await expect(page.getByRole('link', { name: /Lesson 50/ })).toBeVisible();
-    await page.getByRole('link', { name: 'Flip Card' }).click();
+    await page.getByRole('button', { name: 'Random (by lesson)' }).click();
+    await page.getByRole('link', { name: /Lesson 26/ }).click();
+    await expect(page.getByRole('button', { name: 'Random (by lesson)' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
     await expect(page.getByRole('button', { name: 'Listen pronunciation' }).first()).toBeVisible();
+    await page.getByRole('button', { name: 'Show Answer', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Flip to Front', exact: true })).toBeVisible();
 
     await page.goto('/kana');
     await expect(page.getByRole('heading', { name: 'Kana Trainer' })).toBeVisible();
