@@ -6,7 +6,9 @@ import {
   buildMinnaN4Cards,
   conjugateMinnaMasuVerb,
 } from '@/db/minnaN4Data';
+import { recordCardReview, resetLessonProgress } from '@/db/actions';
 import { ensureMinnaN4DeckAutoSeeded, seedDatabaseIfEmpty, seedMinnaN4Deck } from '@/db/seed';
+import { DEFAULT_EASE_FACTOR } from '@/features/srs/sm2';
 import type { Deck } from '@/types';
 
 async function clearDatabase() {
@@ -232,5 +234,46 @@ describe('Minna no Nihongo N4 (2nd Edition, Lessons 26-50)', () => {
     expect(preserved?.ttsRate).toBe(1.2);
     expect(preserved?.ttsRateDefaulted).toBe(true);
     expect(await db.decks.get(MINNA_N4_DECK_ID)).toBeUndefined();
+  });
+
+  it('resets card SRS progress for a single lesson to 0 while keeping other lessons, review logs, and XP', async () => {
+    await seedMinnaN4Deck();
+    const allCards = await db.cards.where('deckId').equals(MINNA_N4_DECK_ID).toArray();
+    const lesson26Cards = allCards.filter((c) => c.lesson === 26);
+    const lesson27Card = allCards.find((c) => c.lesson === 27)!;
+    expect(lesson26Cards.length).toBeGreaterThan(20);
+
+    await recordCardReview(lesson26Cards[0], 3, 'flip', 1200);
+    await recordCardReview(lesson26Cards[1], 1, 'flip', 900);
+    await recordCardReview(lesson27Card, 4, 'flip', 1100);
+
+    const beforeLogsCount = await db.reviewLogs.count();
+    const beforeXp = (await db.settings.get('default'))?.xp ?? 0;
+    expect(beforeLogsCount).toBe(3);
+    expect(beforeXp).toBeGreaterThan(0);
+
+    const resetCount = await resetLessonProgress(MINNA_N4_DECK_ID, 26, 2_000_000_000_000);
+    expect(resetCount).toBe(lesson26Cards.length);
+
+    const refreshedL26 = await db.cards
+      .where('deckId')
+      .equals(MINNA_N4_DECK_ID)
+      .filter((c) => c.lesson === 26)
+      .toArray();
+    for (const card of refreshedL26) {
+      expect(card.status).toBe('new');
+      expect(card.repetitions).toBe(0);
+      expect(card.interval).toBe(0);
+      expect(card.lapses).toBe(0);
+      expect(card.easeFactor).toBe(DEFAULT_EASE_FACTOR);
+      expect(card.lastReviewedAt).toBeNull();
+    }
+
+    // Lesson 27 card, historical reviewLogs, and XP must remain intact
+    const refreshedL27 = await db.cards.get(lesson27Card.id);
+    expect(refreshedL27?.status).toBe('review');
+    expect(refreshedL27?.repetitions).toBe(1);
+    expect(await db.reviewLogs.count()).toBe(beforeLogsCount);
+    expect((await db.settings.get('default'))?.xp).toBe(beforeXp);
   });
 });

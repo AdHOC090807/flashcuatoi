@@ -293,6 +293,11 @@
     "typingKanaOrRomaji": "Type the word in kana or romaji",
     "typingPlaceholder": "e.g. たべる or taberu",
     "replayAudio": "Replay",
+    "resetLesson": "Reset",
+    "resetLessonAria": "Reset Lesson {{num}} progress to 0",
+    "resetLessonTitle": "Reset Lesson {{num}} to 0?",
+    "resetLessonDesc": "Reset all {{count}} cards in Lesson {{num}} back to New (0/{{count}}). Review history and XP stay unchanged.",
+    "resetLessonSuccess": "Lesson {{num}} reset to 0/{{count}}",
     "presetBasic": "Preset: Anki Japanese (Kana, Romaji, Meaning, Lesson)",
     "presetFull": "Preset: Anki Japanese + Kanji & Word Type",
     "wordTypes": {

@@ -56,7 +56,7 @@ test.describe('LexiCards smoke tests', () => {
     await page.goto('/decks');
     await expect(page.getByText('Minna no Nihongo N4 (Bài 26–50)', { exact: true })).toBeVisible();
     await page.getByText('Minna no Nihongo N4 (Bài 26–50)', { exact: true }).click();
-    await expect(page.getByRole('link', { name: /Lesson 26/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Lesson 26/ })).toBeVisible({ timeout: 10000 });
     await expect(page.getByRole('link', { name: /Lesson 50/ })).toBeVisible();
     await page.getByRole('button', { name: 'Random (by lesson)' }).click();
     await page.getByRole('link', { name: /Lesson 26/ }).click();
@@ -74,6 +74,19 @@ test.describe('LexiCards smoke tests', () => {
     await expect(page.getByRole('button', { name: 'Listen pronunciation' }).first()).toBeVisible();
     await page.getByRole('button', { name: 'Show Answer', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Flip to Front', exact: true })).toBeVisible();
+    // Rate card Good -> return to deck -> reset Lesson 26 back to 0 without continuing into Study
+    await page.getByRole('button', { name: /Good/ }).click();
+    await page.getByRole('link', { name: 'Back' }).click();
+    await expect(page).toHaveURL(/\/decks\/deck_minna_n4_26_50$/);
+    const lesson26ResetBtn = page.getByRole('button', { name: 'Reset Lesson 26 progress to 0' });
+    await expect(lesson26ResetBtn).toBeEnabled();
+    await page.getByRole('link', { name: /Lesson 26.*1\/47/ }).scrollIntoViewIfNeeded();
+    await lesson26ResetBtn.click();
+    await expect(page.getByRole('heading', { name: 'Reset Lesson 26 to 0?' })).toBeVisible();
+    await page.getByRole('button', { name: 'Reset', exact: true }).click();
+    await expect(page).toHaveURL(/\/decks\/deck_minna_n4_26_50$/);
+    await expect(page.getByRole('link', { name: /Lesson 26.*0\/47/ })).toBeVisible();
+    await expect(lesson26ResetBtn).toBeDisabled();
 
     await page.goto('/kana');
     await expect(page.getByRole('heading', { name: 'Kana Trainer' })).toBeVisible();
@@ -106,6 +119,16 @@ test.describe('LexiCards smoke tests', () => {
       );
       expect(hasHorizontalOverflow).toBe(false);
     }
+
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/decks/deck_minna_n4_26_50');
+    await expect(page.getByRole('button', { name: 'Reset Lesson 26 progress to 0' })).toBeVisible({
+      timeout: 10000,
+    });
+    const deckOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(deckOverflow).toBe(false);
   });
 
   test('Quick Import by Paste creates deck, shows preview, saves, studies, and supports /import/paste at 360px', async ({

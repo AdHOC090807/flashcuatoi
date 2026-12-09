@@ -350,6 +350,34 @@ export async function getTodayReviewStats(now: number = Date.now()): Promise<{
   };
 }
 
+export async function resetLessonProgress(
+  deckId: string,
+  lesson: number,
+  now: number = Date.now()
+): Promise<number> {
+  const targetCards = await db.cards
+    .where('deckId')
+    .equals(deckId)
+    .filter((card) => card.lesson === lesson)
+    .toArray();
+
+  if (targetCards.length === 0) return 0;
+
+  const initialFields = createInitialSRSFields(now);
+  const resetCards: Card[] = targetCards.map((card) => ({
+    ...card,
+    ...initialFields,
+    updatedAt: now,
+  }));
+
+  await db.transaction('rw', db.cards, db.decks, async () => {
+    await db.cards.bulkPut(resetCards);
+    await db.decks.update(deckId, { updatedAt: now });
+  });
+
+  return resetCards.length;
+}
+
 export async function resetAllData(): Promise<void> {
   await db.transaction('rw', db.decks, db.cards, db.reviewLogs, db.settings, async () => {
     await db.decks.clear();

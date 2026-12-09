@@ -15,13 +15,14 @@ import {
   Play,
   Plus,
   Repeat2,
+  RotateCcw,
   Search,
   Shuffle,
   Sparkles,
   Trash2,
 } from 'lucide-react';
 import { db } from '@/db';
-import { deleteCards, updateSettings } from '@/db/actions';
+import { deleteCards, resetLessonProgress, updateSettings } from '@/db/actions';
 import { getDeckCounts } from '@/features/srs/sm2';
 import { startOfDayMs } from '@/lib/utils';
 import { useToastStore } from '@/store/useToastStore';
@@ -66,6 +67,10 @@ export function DeckDetailPage() {
   const [moveOpen, setMoveOpen] = useState(false);
   const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
   const [singleDeleteCard, setSingleDeleteCard] = useState<Card | null>(null);
+  const [resetLessonTarget, setResetLessonTarget] = useState<{
+    lessonNum: number;
+    total: number;
+  } | null>(null);
 
   const counts = useMemo(() => {
     if (!cards || !logs || !settings) return null;
@@ -93,8 +98,16 @@ export function DeckDetailPage() {
       .map(([lessonNum, lessonCards]) => {
         const learned = lessonCards.filter((c) => c.status !== 'new').length;
         const mastered = lessonCards.filter((c) => c.interval >= 21).length;
+        const hasProgress = lessonCards.some(
+          (c) =>
+            c.status !== 'new' ||
+            c.repetitions > 0 ||
+            c.interval > 0 ||
+            c.lapses > 0 ||
+            c.lastReviewedAt !== null
+        );
         const pct = Math.round((learned / lessonCards.length) * 100);
-        return { lessonNum, total: lessonCards.length, learned, mastered, pct };
+        return { lessonNum, total: lessonCards.length, learned, mastered, hasProgress, pct };
       });
   }, [cards]);
 
@@ -326,24 +339,41 @@ export function DeckDetailPage() {
           </CardHeader>
           <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {lessonGroups.map((g) => (
-              <Link
+              <div
                 key={g.lessonNum}
-                to={`/study/${deck.id}?mode=flip&lessonFrom=${g.lessonNum}&lessonTo=${g.lessonNum}${shuffleByLesson ? '&shuffle=1' : ''}`}
-                className="rounded-xl border border-border p-3 transition hover:border-primary/60 hover:bg-accent/40"
+                className="flex flex-col justify-between gap-2 rounded-xl border border-border p-3 transition hover:border-primary/60 hover:bg-accent/40"
               >
-                <div className="flex items-center justify-between text-sm font-semibold">
-                  <span>{t('japanese.lessonBadge', { num: g.lessonNum })}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {g.learned}/{g.total}
-                  </span>
+                <Link
+                  to={`/study/${deck.id}?mode=flip&lessonFrom=${g.lessonNum}&lessonTo=${g.lessonNum}${shuffleByLesson ? '&shuffle=1' : ''}`}
+                  className="block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <div className="flex items-center justify-between text-sm font-semibold">
+                    <span>{t('japanese.lessonBadge', { num: g.lessonNum })}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {g.learned}/{g.total}
+                    </span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+                    <div
+                      className="h-full rounded-full bg-primary transition-all"
+                      style={{ width: `${g.pct}%` }}
+                    />
+                  </div>
+                </Link>
+                <div className="flex items-center justify-end">
+                  <button
+                    type="button"
+                    disabled={!g.hasProgress}
+                    onClick={() => setResetLessonTarget({ lessonNum: g.lessonNum, total: g.total })}
+                    aria-label={t('japanese.resetLessonAria', { num: g.lessonNum })}
+                    title={t('japanese.resetLessonAria', { num: g.lessonNum })}
+                    className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40"
+                  >
+                    <RotateCcw className="h-3 w-3" />
+                    <span>{t('japanese.resetLesson')}</span>
+                  </button>
                 </div>
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                  <div
-                    className="h-full rounded-full bg-primary transition-all"
-                    style={{ width: `${g.pct}%` }}
-                  />
-                </div>
-              </Link>
+              </div>
             ))}
           </CardContent>
         </UiCard>
@@ -535,6 +565,31 @@ export function DeckDetailPage() {
             variant: 'success',
           });
           setSelectedIds([]);
+        }}
+      />
+
+      <ConfirmDialog
+        open={Boolean(resetLessonTarget)}
+        onOpenChange={(open) => {
+          if (!open) setResetLessonTarget(null);
+        }}
+        title={t('japanese.resetLessonTitle', { num: resetLessonTarget?.lessonNum ?? 0 })}
+        description={t('japanese.resetLessonDesc', {
+          num: resetLessonTarget?.lessonNum ?? 0,
+          count: resetLessonTarget?.total ?? 0,
+        })}
+        confirmLabel={t('japanese.resetLesson')}
+        cancelLabel={t('common.cancel')}
+        onConfirm={async () => {
+          if (!resetLessonTarget) return;
+          await resetLessonProgress(deck.id, resetLessonTarget.lessonNum);
+          pushToast({
+            title: t('japanese.resetLessonSuccess', {
+              num: resetLessonTarget.lessonNum,
+              count: resetLessonTarget.total,
+            }),
+            variant: 'success',
+          });
         }}
       />
 

@@ -293,6 +293,11 @@
     "typingKanaOrRomaji": "Gõ từ bằng kana hoặc romaji",
     "typingPlaceholder": "VD: たべる hoặc taberu",
     "replayAudio": "Nghe lại",
+    "resetLesson": "Đặt lại",
+    "resetLessonAria": "Đặt lại tiến độ Bài {{num}} về 0",
+    "resetLessonTitle": "Đặt lại Bài {{num}} về 0?",
+    "resetLessonDesc": "Đưa toàn bộ {{count}} thẻ của Bài {{num}} về trạng thái Mới (0/{{count}}). Lịch sử học và XP vẫn được giữ nguyên.",
+    "resetLessonSuccess": "Đã đặt lại Bài {{num}} về 0/{{count}}",
     "presetBasic": "Mẫu: Anki Tiếng Nhật (Kana, Romaji, Nghĩa, Bài)",
     "presetFull": "Mẫu: Anki Tiếng Nhật + Kanji & Loại từ",
     "wordTypes": {
