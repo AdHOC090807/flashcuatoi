@@ -44,8 +44,10 @@ export function ConjugationDrillMode({ card, showKanji, onAnswered }: Conjugatio
     expected: string;
   } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const continuedRef = useRef(false);
 
   useEffect(() => {
+    continuedRef.current = false;
     setAnswer('');
     setChecked(null);
     inputRef.current?.focus();
@@ -143,7 +145,11 @@ export function ConjugationDrillMode({ card, showKanji, onAnswered }: Conjugatio
               type="button"
               size="lg"
               className="w-full"
-              onClick={() => onAnswered(checked.isMatch ? 3 : 1, checked.isMatch)}
+              onClick={() => {
+                if (continuedRef.current) return;
+                continuedRef.current = true;
+                onAnswered(checked.isMatch ? 3 : 1, checked.isMatch);
+              }}
             >
               {t('common.next')}
             </Button>

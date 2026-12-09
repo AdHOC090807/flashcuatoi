@@ -18,6 +18,7 @@ import type { ReviewRating } from '@/types';
 
 export interface SwipeCommand {
   id: number;
+  cardKey: string;
   direction: SwipeDirection;
 }
 
@@ -177,6 +178,7 @@ export function SwipeableCard({
   });
 
   const animatingRef = useRef(false);
+  const committedRef = useRef(false);
   const suppressNextClickRef = useRef(false);
   const lastHandledCommandIdRef = useRef<number | null>(null);
   const mountedEntranceRef = useRef<string | null>(null);
@@ -199,8 +201,9 @@ export function SwipeableCard({
 
   const flyOutAndCommit = useCallback(
     async (direction: SwipeDirection) => {
-      if (animatingRef.current || !canRate) return;
+      if (animatingRef.current || committedRef.current || !canRate) return;
       animatingRef.current = true;
+      committedRef.current = true;
       setOverlayVisible(true);
       onAnimatingChange?.(true);
       triggerHaptic();
@@ -260,6 +263,7 @@ export function SwipeableCard({
   // Reverse animation when restored via Undo
   useEffect(() => {
     if (!isTopCard) {
+      committedRef.current = false;
       x.set(0);
       y.set(0);
       dragScale.set(1);
@@ -273,6 +277,7 @@ export function SwipeableCard({
     mountedEntranceRef.current = entranceKey;
 
     animatingRef.current = false;
+    committedRef.current = false;
     onAnimatingChange?.(false);
 
     if (enteringFromDirection && !prefersReducedMotion) {
@@ -314,13 +319,13 @@ export function SwipeableCard({
     y,
   ]);
 
-  // Execute programmatic swipe commands (rating buttons or arrow keys)
+  // Execute programmatic swipe commands scoped strictly to the originating cardKey
   useEffect(() => {
-    if (!isTopCard || !swipeCommand) return;
+    if (!isTopCard || !swipeCommand || swipeCommand.cardKey !== cardId) return;
     if (lastHandledCommandIdRef.current === swipeCommand.id) return;
     lastHandledCommandIdRef.current = swipeCommand.id;
     void flyOutAndCommit(swipeCommand.direction);
-  }, [flyOutAndCommit, isTopCard, swipeCommand]);
+  }, [cardId, flyOutAndCommit, isTopCard, swipeCommand]);
 
   // Abort active drag cleanly if window blurs mid-drag
   useEffect(() => {

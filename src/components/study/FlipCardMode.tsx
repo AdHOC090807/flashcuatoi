@@ -346,9 +346,14 @@ export function FlipCardMode({
       }
       hadInteractionRef.current = true;
       commandSeqRef.current += 1;
-      setSwipeCommand({ id: commandSeqRef.current, direction: swipeDir });
+      setIsAnimating(true);
+      setSwipeCommand({
+        id: commandSeqRef.current,
+        cardKey: resolvedActiveKey,
+        direction: swipeDir,
+      });
     },
-    [canRateNow, isAnimating]
+    [canRateNow, isAnimating, resolvedActiveKey]
   );
 
   const handleRatingButton = useCallback(
@@ -491,10 +496,14 @@ export function FlipCardMode({
                 verticalEnabled={verticalEnabled}
                 hapticsEnabled={hapticsEnabled}
                 enteringFromDirection={entry.depth === 0 ? enteringFromDirection : null}
-                swipeCommand={entry.depth === 0 ? swipeCommand : null}
+                swipeCommand={
+                  entry.depth === 0 && swipeCommand?.cardKey === entry.key ? swipeCommand : null
+                }
                 onAnimatingChange={entry.depth === 0 ? setIsAnimating : undefined}
                 onCommitRating={(rating, swipeDir) => {
                   hadInteractionRef.current = true;
+                  setSwipeCommand(null);
+                  setIsAnimating(false);
                   onRate(rating, swipeDir);
                 }}
                 onLockedSwipeAttempt={handleLockedSwipeAttempt}

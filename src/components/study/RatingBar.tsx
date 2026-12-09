@@ -62,7 +62,7 @@ export function RatingBar({
             disabled={disabled}
             onClick={() => onRate(rating)}
             className={cn(
-              'flex flex-col items-center justify-center rounded-xl border px-3 py-2.5 text-sm font-semibold transition',
+              'flex flex-col items-center justify-center rounded-xl border px-3 py-2.5 text-sm font-semibold transition touch-manipulation select-none',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               'disabled:pointer-events-none disabled:opacity-50',
               style

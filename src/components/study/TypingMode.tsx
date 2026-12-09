@@ -38,12 +38,14 @@ export function TypingMode({
     isExact: boolean;
   } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const continuedRef = useRef(false);
 
   const ttsLang = isJapanese ? 'ja-JP' : settings?.ttsLang || 'en-US';
   const spokenTerm = isJapanese ? getDisplayKana(card) : card.term;
   const expectMeaning = isJapanese && direction === 'term_to_meaning';
 
   useEffect(() => {
+    continuedRef.current = false;
     setAnswer('');
     setChecked(null);
     inputRef.current?.focus();
@@ -82,7 +84,8 @@ export function TypingMode({
   };
 
   const handleContinue = () => {
-    if (!checked) return;
+    if (!checked || continuedRef.current) return;
+    continuedRef.current = true;
     const rating: ReviewRating = checked.isExact ? 4 : checked.isMatch ? 3 : 1;
     onAnswered(rating, checked.isMatch);
   };

@@ -74,13 +74,18 @@ test.describe('LexiCards smoke tests', () => {
     await expect(page.getByRole('button', { name: 'Listen pronunciation' }).first()).toBeVisible();
     await page.getByRole('button', { name: 'Show Answer', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Flip to Front', exact: true })).toBeVisible();
-    // Rate card Good -> return to deck -> reset Lesson 26 back to 0 without continuing into Study
+    // Rate Good once -> advances strictly by 1 card (2 / 47, 1 done), then Again once -> (3 / 47, 2 done)
     await page.getByRole('button', { name: /Good/ }).click();
+    await expect(page.getByText('2 / 47')).toBeVisible();
+    await expect(page.getByText('1 done')).toBeVisible();
+    await page.getByRole('button', { name: /Again/ }).click();
+    await expect(page.getByText('3 / 47')).toBeVisible();
+    await expect(page.getByText('2 done')).toBeVisible();
     await page.getByRole('link', { name: 'Back' }).click();
     await expect(page).toHaveURL(/\/decks\/deck_minna_n4_26_50$/);
     const lesson26ResetBtn = page.getByRole('button', { name: 'Reset Lesson 26 progress to 0' });
     await expect(lesson26ResetBtn).toBeEnabled();
-    await page.getByRole('link', { name: /Lesson 26.*1\/47/ }).scrollIntoViewIfNeeded();
+    await page.getByRole('link', { name: /Lesson 26.*2\/47/ }).scrollIntoViewIfNeeded();
     await lesson26ResetBtn.click();
     await expect(page.getByRole('heading', { name: 'Reset Lesson 26 to 0?' })).toBeVisible();
     await page.getByRole('button', { name: 'Reset', exact: true }).click();

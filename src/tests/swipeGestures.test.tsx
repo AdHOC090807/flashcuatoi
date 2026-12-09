@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@/i18n';
@@ -538,5 +539,64 @@ describe('SwipeableCard + FlipCardMode + Undo integration', () => {
     );
     expect(activeInnerAfter?.className).not.toContain('is-flipped');
     expect(screen.getByText('hai')).toBeInTheDocument();
+  });
+
+  it('rates strictly one card per click on Again/Good buttons without double-advancing stacked cards', async () => {
+    const queue = [
+      makeSampleCard({ id: 'seq-1', term: 'card_one', meaning: 'nghĩa một' }),
+      makeSampleCard({ id: 'seq-2', term: 'card_two', meaning: 'nghĩa hai' }),
+      makeSampleCard({ id: 'seq-3', term: 'card_three', meaning: 'nghĩa ba' }),
+      makeSampleCard({ id: 'seq-4', term: 'card_four', meaning: 'nghĩa bốn' }),
+    ];
+    const committedIds: string[] = [];
+
+    function StatefulDeck() {
+      const [idx, setIdx] = useState(0);
+      const current = queue[idx];
+      return (
+        <FlipCardMode
+          card={current}
+          activeCardKey={`${current.id}#0`}
+          upcomingCards={queue.slice(idx + 1, idx + 3)}
+          upcomingCardKeys={queue.slice(idx + 1, idx + 3).map((c) => `${c.id}#0`)}
+          cardIndex={idx}
+          totalCards={queue.length}
+          canGoPrev={idx > 0}
+          canGoNext={idx + 1 < queue.length}
+          ttsAutoplay={false}
+          onPrev={() => setIdx((i) => Math.max(0, i - 1))}
+          onNext={() => setIdx((i) => Math.min(queue.length - 1, i + 1))}
+          onRate={() => {
+            committedIds.push(current.id);
+            setIdx((i) => i + 1);
+          }}
+        />
+      );
+    }
+
+    render(<StatefulDeck />);
+    expect(screen.getByRole('heading', { name: 'card_one' })).toBeInTheDocument();
+
+    // Double-click Again rapidly: must only rate & advance once from card_one -> card_two
+    const againBtn = await screen.findByRole('button', { name: /Again/ });
+    fireEvent.click(againBtn);
+    fireEvent.click(againBtn);
+
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'card_two' })).toBeInTheDocument();
+    });
+    // Wait briefly to guarantee stacked card_two does NOT inherit swipeCommand and auto-fly-out
+    await new Promise((r) => setTimeout(r, 250));
+    expect(committedIds).toEqual(['seq-1']);
+    expect(screen.getByRole('heading', { name: 'card_two' })).toBeInTheDocument();
+
+    // Click Good once: must advance strictly from card_two -> card_three
+    fireEvent.click(screen.getByRole('button', { name: /Good/ }));
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'card_three' })).toBeInTheDocument();
+    });
+    await new Promise((r) => setTimeout(r, 250));
+    expect(committedIds).toEqual(['seq-1', 'seq-2']);
+    expect(screen.getByRole('heading', { name: 'card_three' })).toBeInTheDocument();
   });
 });
