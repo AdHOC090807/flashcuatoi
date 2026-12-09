@@ -59,7 +59,7 @@ export function KanaTrainerPage() {
     void playTTS(glyph, {
       voiceURI: settings?.ttsVoiceURI,
       lang: 'ja-JP',
-      rate: settings?.ttsRate ?? 1.0,
+      rate: settings?.ttsRate ?? 0.8,
       provider: resolveTTSProvider(settings),
       elevenLabsApiKey: settings?.elevenLabsApiKey,
       elevenLabsVoiceId: settings?.elevenLabsVoiceId,

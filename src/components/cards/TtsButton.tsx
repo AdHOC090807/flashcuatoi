@@ -36,7 +36,7 @@ export function TtsButton({
       cardId,
       voiceURI: settings?.ttsVoiceURI,
       lang: lang || settings?.ttsLang || 'en-US',
-      rate: settings?.ttsRate ?? 1.0,
+      rate: settings?.ttsRate ?? 0.8,
       audioUrl,
       provider: resolveTTSProvider(settings),
       elevenLabsApiKey: settings?.elevenLabsApiKey,

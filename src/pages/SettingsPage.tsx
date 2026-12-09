@@ -429,7 +429,12 @@ export function SettingsPage() {
                 max={1.8}
                 step={0.1}
                 value={settings.ttsRate}
-                onChange={(e) => void updateSettings({ ttsRate: Number(e.target.value) })}
+                onChange={(e) =>
+                  void updateSettings({
+                    ttsRate: Number(e.target.value),
+                    ttsRateDefaulted: true,
+                  })
+                }
                 className="w-full accent-primary"
               />
             </div>

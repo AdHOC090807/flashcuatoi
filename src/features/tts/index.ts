@@ -304,15 +304,24 @@ async function playAudioSource(src: string, rate: number): Promise<void> {
   } catch {
     // Ignore pause errors before playing new src
   }
+  const clampedRate = Math.min(2, Math.max(0.5, rate || 0.8));
+  const pitchAudio = audio as HTMLAudioElement & {
+    preservesPitch?: boolean;
+    webkitPreservesPitch?: boolean;
+  };
+  pitchAudio.preservesPitch = true;
+  pitchAudio.webkitPreservesPitch = true;
   audio.muted = false;
-  audio.playbackRate = Math.min(2, Math.max(0.5, rate || 1));
+  audio.defaultPlaybackRate = clampedRate;
   audio.src = src;
+  audio.playbackRate = clampedRate;
   try {
     audio.currentTime = 0;
   } catch {
     // Ignore InvalidStateError before metadata is loaded
   }
   await audio.play();
+  audio.playbackRate = clampedRate;
   if (playbackSeq === playToken) {
     audioUnlocked = true;
     unlockInFlight = false;
@@ -464,7 +473,7 @@ export async function playTTS(text: string, options: TTSOptions = {}): Promise<T
   activeController = controller;
 
   const signal = options.signal ?? controller.signal;
-  const rate = options.rate ?? 1.0;
+  const rate = options.rate ?? 0.8;
   const lang = options.lang || 'en-US';
   const voiceId = options.elevenLabsVoiceId || 'EXAVITQu4vr4xnSDxMaL';
   const model = options.elevenLabsModel || 'eleven_multilingual_v2';

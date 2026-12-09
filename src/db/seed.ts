@@ -630,18 +630,33 @@ export async function seedMinnaN4Deck(): Promise<boolean> {
 export async function ensureMinnaN4DeckAutoSeeded(): Promise<boolean> {
   const settings = (await db.settings.get('default')) ?? DEFAULT_SETTINGS;
   const needsKanjiDefault = !settings.kanjiDefaulted;
-  if (settings.n4DeckAutoSeeded && !needsKanjiDefault) {
+  const needsRateDefault = !settings.ttsRateDefaulted && settings.ttsRate === 1.0;
+  const needsCatalogSync = (settings.n4CatalogVersion ?? 0) < 2;
+
+  if (settings.n4DeckAutoSeeded && !needsKanjiDefault && !needsRateDefault && !needsCatalogSync) {
     return false;
   }
 
-  const seeded = settings.n4DeckAutoSeeded ? false : await seedMinnaN4Deck();
+  let seeded = false;
+  if (!settings.n4DeckAutoSeeded) {
+    seeded = await seedMinnaN4Deck();
+  } else if (needsCatalogSync) {
+    const existingN4Deck = await db.decks.get(MINNA_N4_DECK_ID);
+    if (existingN4Deck) {
+      seeded = await seedMinnaN4Deck();
+    }
+  }
+
   await db.settings.put({
     ...DEFAULT_SETTINGS,
     ...settings,
     id: 'default',
     n4DeckAutoSeeded: true,
+    n4CatalogVersion: 2,
     showKanji: needsKanjiDefault ? true : settings.showKanji,
     kanjiDefaulted: true,
+    ttsRate: needsRateDefault ? 0.8 : settings.ttsRate,
+    ttsRateDefaulted: true,
   });
   return seeded;
 }
@@ -649,7 +664,12 @@ export async function ensureMinnaN4DeckAutoSeeded(): Promise<boolean> {
 export async function seedDatabaseIfEmpty(): Promise<boolean> {
   const existingSettings = await db.settings.get('default');
   if (!existingSettings) {
-    await db.settings.put({ ...DEFAULT_SETTINGS, kanjiDefaulted: true });
+    await db.settings.put({
+      ...DEFAULT_SETTINGS,
+      kanjiDefaulted: true,
+      ttsRateDefaulted: true,
+      n4CatalogVersion: 2,
+    });
   }
 
   const deckCount = await db.decks.count();

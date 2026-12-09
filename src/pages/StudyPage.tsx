@@ -74,6 +74,7 @@ export function StudyPage() {
   const isJapanese = deck?.language === 'ja';
   const showKanji = Boolean(settings?.showKanji ?? true);
   const ttsAutoplay = Boolean(settings?.autoReadOnArrival ?? settings?.ttsAutoplay ?? true);
+  const ttsRate = settings?.ttsRate ?? 0.8;
   const shuffleByLesson =
     shuffleParam !== null ? shuffleParam === '1' : Boolean(settings?.shuffleByLesson);
 
@@ -131,12 +132,17 @@ export function StudyPage() {
     ).size;
 
     const useShuffle = shuffleOverride !== undefined ? shuffleOverride : shuffleByLesson;
+    const includeEntireSelection =
+      forceAll || mode === 'conjugation' || (lessonFrom !== null && lessonTo !== null);
+    const effectiveNewLimit = includeEntireSelection
+      ? Number.MAX_SAFE_INTEGER
+      : settings.dailyNewLimit;
     const queue = buildStudyQueue(
       deckCards,
       newStudiedToday,
-      settings.dailyNewLimit,
+      effectiveNewLimit,
       Date.now(),
-      forceAll || mode === 'conjugation' || (lessonFrom !== null && lessonTo !== null),
+      includeEntireSelection,
       { shuffleByLesson: useShuffle }
     );
     setSessionQueue(queue);
@@ -465,6 +471,24 @@ export function StudyPage() {
               <RefreshCw className="h-3.5 w-3.5" />
             </Button>
           )}
+
+          <select
+            aria-label={t('settings.ttsRate', { rate: ttsRate.toFixed(1) })}
+            value={ttsRate}
+            onChange={(e) =>
+              void updateSettings({
+                ttsRate: Number(e.target.value),
+                ttsRateDefaulted: true,
+              })
+            }
+            className="h-7 rounded-md border border-input bg-background px-2 text-xs font-medium"
+          >
+            {[0.6, 0.7, 0.8, 0.9, 1.0, 1.2].map((r) => (
+              <option key={r} value={r}>
+                {r.toFixed(1)}x
+              </option>
+            ))}
+          </select>
 
           {['flip', 'quiz', 'typing'].includes(mode) && (
             <Button

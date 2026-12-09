@@ -64,6 +64,13 @@ test.describe('LexiCards smoke tests', () => {
       'aria-pressed',
       'true'
     );
+    // Lesson mode must include all cards in Lesson 26 (>20 daily limit)
+    await expect(page.getByText(/\b(3[5-9]|[4-9]\d)\s+left\b/)).toBeVisible();
+    // Calm default playback speed 0.8x with quick inline selector
+    const speedSelect = page.getByRole('combobox', { name: /Playback Speed/i });
+    await expect(speedSelect).toHaveValue('0.8');
+    await speedSelect.selectOption('0.7');
+    await expect(speedSelect).toHaveValue('0.7');
     await expect(page.getByRole('button', { name: 'Listen pronunciation' }).first()).toBeVisible();
     await page.getByRole('button', { name: 'Show Answer', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Flip to Front', exact: true })).toBeVisible();

@@ -31,7 +31,7 @@ describe('Minna no Nihongo N4 (2nd Edition, Lessons 26-50)', () => {
   it('covers all 25 lessons from 26 to 50 with clean kana, romaji, meanings, and unique IDs', () => {
     const cards = buildMinnaN4Cards(MINNA_N4_TUPLES, 1_700_000_000_000);
     expect(cards.length).toBe(MINNA_N4_TUPLES.length);
-    expect(cards.length).toBeGreaterThanOrEqual(650);
+    expect(cards.length).toBeGreaterThanOrEqual(1300);
 
     const lessons = new Set(cards.map((c) => c.lesson));
     for (let lesson = 26; lesson <= 50; lesson++) {
@@ -183,5 +183,54 @@ describe('Minna no Nihongo N4 (2nd Edition, Lessons 26-50)', () => {
     expect(await db.decks.get(MINNA_N4_DECK_ID)).toBeDefined();
     expect((await db.settings.get('default'))?.n4DeckAutoSeeded).toBe(true);
     expect(await ensureMinnaN4DeckAutoSeeded()).toBe(false);
+  });
+
+  it('syncs newly added 2nd-edition cards and defaults untouched rate 1.0 to 0.8 on upgrade', async () => {
+    // Seed initial N4 deck, simulate older catalog missing supplemental cards & untouched rate 1.0
+    await seedMinnaN4Deck();
+    const cards = await db.cards.where('deckId').equals(MINNA_N4_DECK_ID).toArray();
+    const firstCard = cards.find((c) => c.id === 'card_n4_l26_1');
+    expect(firstCard).toBeDefined();
+    if (firstCard) {
+      await db.cards.update(firstCard.id, { repetitions: 3, interval: 10, status: 'review' });
+    }
+    const supplementalIds = cards.slice(912).map((c) => c.id);
+    expect(supplementalIds.length).toBeGreaterThan(350);
+    await db.cards.bulkDelete(supplementalIds);
+
+    await db.settings.put({
+      ...DEFAULT_SETTINGS,
+      n4DeckAutoSeeded: true,
+      n4CatalogVersion: 1,
+      ttsRate: 1.0,
+      ttsRateDefaulted: false,
+      kanjiDefaulted: true,
+    });
+
+    expect(await ensureMinnaN4DeckAutoSeeded()).toBe(true);
+    const updatedSettings = await db.settings.get('default');
+    expect(updatedSettings?.n4CatalogVersion).toBe(2);
+    expect(updatedSettings?.ttsRate).toBe(0.8);
+    expect(updatedSettings?.ttsRateDefaulted).toBe(true);
+    expect(await db.cards.where('deckId').equals(MINNA_N4_DECK_ID).count()).toBe(
+      MINNA_N4_TUPLES.length
+    );
+    expect((await db.cards.get('card_n4_l26_1'))?.repetitions).toBe(3);
+
+    // Custom rate (not 1.0) must be preserved across upgrade, and deleted deck must stay deleted
+    await clearDatabase();
+    await db.settings.put({
+      ...DEFAULT_SETTINGS,
+      n4DeckAutoSeeded: true,
+      n4CatalogVersion: 1,
+      ttsRate: 1.2,
+      ttsRateDefaulted: false,
+      kanjiDefaulted: true,
+    });
+    expect(await ensureMinnaN4DeckAutoSeeded()).toBe(false);
+    const preserved = await db.settings.get('default');
+    expect(preserved?.ttsRate).toBe(1.2);
+    expect(preserved?.ttsRateDefaulted).toBe(true);
+    expect(await db.decks.get(MINNA_N4_DECK_ID)).toBeUndefined();
   });
 });

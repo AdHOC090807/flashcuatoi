@@ -52,7 +52,7 @@ export function TypingMode({
         cardId: card.id,
         voiceURI: settings?.ttsVoiceURI,
         lang: ttsLang,
-        rate: settings?.ttsRate ?? 1.0,
+        rate: settings?.ttsRate ?? 0.8,
         audioUrl: card.audioUrl,
         provider: resolveTTSProvider(settings),
         elevenLabsApiKey: settings?.elevenLabsApiKey,

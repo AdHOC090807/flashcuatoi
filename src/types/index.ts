@@ -107,6 +107,8 @@ export interface UserSettings {
   elevenLabsModel?: string;
   showKanji: boolean;
   kanjiDefaulted?: boolean;
+  ttsRateDefaulted?: boolean;
+  n4CatalogVersion?: number;
   shuffleByLesson?: boolean;
   swipeEnabled?: boolean;
   allowSwipeBeforeFlip?: boolean;

@@ -38,7 +38,7 @@ export function ListeningMode({
 
   const ttsLang = isJapanese ? 'ja-JP' : settings?.ttsLang || 'en-US';
   const spokenText = isJapanese ? getDisplayKana(card) : card.term;
-  const rate = settings?.ttsRate ?? 1.0;
+  const rate = settings?.ttsRate ?? 0.8;
 
   const [audioStatus, setAudioStatus] = useState<'idle' | 'loading' | 'playing' | 'error'>('idle');
 
@@ -197,7 +197,12 @@ export function ListeningMode({
               max={1.5}
               step={0.1}
               value={rate}
-              onChange={(e) => void updateSettings({ ttsRate: Number(e.target.value) })}
+              onChange={(e) =>
+                void updateSettings({
+                  ttsRate: Number(e.target.value),
+                  ttsRateDefaulted: true,
+                })
+              }
               className="flex-1 accent-primary"
             />
           </div>

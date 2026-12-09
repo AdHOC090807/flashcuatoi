@@ -171,14 +171,25 @@ describe('Frontend TTS proxy, IndexedDB cache & fallback', () => {
   it('reuses a single shared Audio element to play /audio/{id}.mp3 and unlocks on first click', async () => {
     const playMock = vi.fn().mockResolvedValue(undefined);
     const pauseMock = vi.fn();
+    let internalSrc = '';
     const audioInstance = {
       play: playMock,
       pause: pauseMock,
       preload: 'auto',
+      defaultPlaybackRate: 1,
       playbackRate: 1,
+      preservesPitch: true,
+      webkitPreservesPitch: true,
       muted: false,
       currentTime: 0,
-      src: '',
+      get src() {
+        return internalSrc;
+      },
+      set src(next: string) {
+        internalSrc = next;
+        // Simulate browser HTMLMediaElement spec: assigning src resets playbackRate to defaultPlaybackRate (1 if not set)
+        this.playbackRate = 1;
+      },
     };
     const AudioSpy = vi.fn().mockImplementation(() => audioInstance);
     vi.stubGlobal('Audio', AudioSpy);
@@ -199,23 +210,29 @@ describe('Frontend TTS proxy, IndexedDB cache & fallback', () => {
     expect(isAudioUnlocked()).toBe(true);
     expect(audioInstance.muted).toBe(false);
 
-    // 2. Studying cards plays /audio/{id}.mp3 using that SAME shared Audio object
+    // 2. Studying cards plays /audio/{id}.mp3 using that SAME shared Audio object and preserves rate after src assignment
     const r1 = await playTTS('みます', {
       cardId: 'card_n4_l26_1',
       lang: 'ja-JP',
       provider: 'webspeech',
+      rate: 0.8,
     });
     expect(r1).toEqual({ usedProvider: 'static_audio', fallbackUsed: false });
     expect(audioInstance.src).toBe(getCardStaticAudioUrl('card_n4_l26_1'));
     expect(audioInstance.muted).toBe(false);
+    expect(audioInstance.defaultPlaybackRate).toBe(0.8);
+    expect(audioInstance.playbackRate).toBe(0.8);
 
     const r2 = await playTTS('しらべます', {
       cardId: 'card_n4_l26_2',
       lang: 'ja-JP',
       provider: 'webspeech',
+      rate: 0.7,
     });
     expect(r2).toEqual({ usedProvider: 'static_audio', fallbackUsed: false });
     expect(audioInstance.src).toBe(getCardStaticAudioUrl('card_n4_l26_2'));
+    expect(audioInstance.defaultPlaybackRate).toBe(0.7);
+    expect(audioInstance.playbackRate).toBe(0.7);
 
     // Strictly ONE shared Audio instance was constructed across unlock and all cards
     expect(AudioSpy).toHaveBeenCalledTimes(1);
