@@ -44,6 +44,7 @@ export function ListeningMode({
 
   const playAudio = () => {
     void playTTS(spokenText, {
+      cardId: card.id,
       voiceURI: settings?.ttsVoiceURI,
       lang: ttsLang,
       rate,
@@ -61,6 +62,7 @@ export function ListeningMode({
     setTyped('');
     setTypedResult(null);
     debouncedPlayTTS(spokenText, {
+      cardId: card.id,
       voiceURI: settings?.ttsVoiceURI,
       lang: ttsLang,
       rate,

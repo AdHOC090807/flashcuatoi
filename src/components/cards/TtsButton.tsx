@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 export function TtsButton({
   text,
   lang,
+  cardId,
   audioUrl,
   size = 'icon',
   label,
@@ -17,6 +18,7 @@ export function TtsButton({
 }: {
   text: string;
   lang?: string;
+  cardId?: string;
   audioUrl?: string;
   size?: 'sm' | 'md' | 'lg' | 'icon';
   label?: string;
@@ -31,6 +33,7 @@ export function TtsButton({
   const handleSpeak = (e: React.MouseEvent) => {
     e.stopPropagation();
     void playTTS(text, {
+      cardId,
       voiceURI: settings?.ttsVoiceURI,
       lang: lang || settings?.ttsLang || 'en-US',
       rate: settings?.ttsRate ?? 1.0,
@@ -49,6 +52,7 @@ export function TtsButton({
       size={size}
       onClick={handleSpeak}
       disabled={status === 'loading'}
+      data-tts-trigger="true"
       aria-label={label || t('cards.speak')}
       title={status === 'error' ? t('tts.fallbackError') : label || t('cards.speak')}
       className={cn(

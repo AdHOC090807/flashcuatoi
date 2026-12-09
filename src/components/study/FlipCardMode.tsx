@@ -66,6 +66,7 @@ function CardFaceContent({
           <TtsButton
             text={spokenTerm}
             lang={ttsLang}
+            cardId={card.id}
             audioUrl={card.audioUrl}
             size="lg"
             label={t('study.listenPlay')}
@@ -103,7 +104,7 @@ function CardFaceContent({
               <Badge variant="outline">{t('japanese.lessonBadge', { num: card.lesson })}</Badge>
             )}
           </div>
-          <TtsButton text={spokenTerm} lang={ttsLang} audioUrl={card.audioUrl} />
+          <TtsButton text={spokenTerm} lang={ttsLang} cardId={card.id} audioUrl={card.audioUrl} />
         </div>
 
         <div className="my-2 flex flex-col items-center justify-center px-1 text-center">
@@ -131,7 +132,12 @@ function CardFaceContent({
             </p>
           )}
         </div>
-        <TtsButton text={card.example || spokenTerm} lang={ttsLang} />
+        <TtsButton
+          text={card.example || spokenTerm}
+          lang={ttsLang}
+          cardId={card.example ? undefined : card.id}
+          audioUrl={card.example ? undefined : card.audioUrl}
+        />
       </div>
 
       <div className="my-4 space-y-3 text-center">
@@ -268,6 +274,7 @@ export function FlipCardMode({
     lastSpokenCardKeyRef.current = resolvedActiveKey;
 
     debouncedPlayTTS(spokenTerm, {
+      cardId: card.id,
       voiceURI: settings?.ttsVoiceURI,
       lang: ttsLang,
       rate: settings?.ttsRate ?? 1.0,

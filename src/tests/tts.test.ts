@@ -1,11 +1,24 @@
 import Dexie from 'dexie';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db, LexiCardsDatabase } from '@/db';
-import { buildTTSCacheKey, checkProxyHealth, playTTS, ProxyTTSProvider } from '@/features/tts';
+import {
+  buildTTSCacheKey,
+  checkProxyHealth,
+  getCardStaticAudioUrl,
+  getSharedAudio,
+  hasStaticCardAudio,
+  initAudioUnlock,
+  isAudioUnlocked,
+  playTTS,
+  ProxyTTSProvider,
+  registerStaticAudioIds,
+  resetTTSForTests,
+} from '@/features/tts';
 import { useToastStore } from '@/store/useToastStore';
 
 describe('Frontend TTS proxy, IndexedDB cache & fallback', () => {
   beforeEach(async () => {
+    resetTTSForTests();
     await db.ttsCache.clear();
     useToastStore.setState({ toasts: [] });
     vi.restoreAllMocks();
@@ -153,5 +166,89 @@ describe('Frontend TTS proxy, IndexedDB cache & fallback', () => {
     expect(await v3.ttsCache.get('k1')).toBeDefined();
     v3.close();
     await Dexie.delete(dbName);
+  });
+
+  it('reuses a single shared Audio element to play /audio/{id}.mp3 and unlocks on first click', async () => {
+    const playMock = vi.fn().mockResolvedValue(undefined);
+    const pauseMock = vi.fn();
+    const audioInstance = {
+      play: playMock,
+      pause: pauseMock,
+      preload: 'auto',
+      playbackRate: 1,
+      muted: false,
+      currentTime: 0,
+      src: '',
+    };
+    const AudioSpy = vi.fn().mockImplementation(() => audioInstance);
+    vi.stubGlobal('Audio', AudioSpy);
+
+    registerStaticAudioIds(['card_n4_l26_1', 'card_n4_l26_2']);
+    expect(hasStaticCardAudio('card_n4_l26_1')).toBe(true);
+    expect(getCardStaticAudioUrl('card_n4_l26_1')).toMatch(/\/audio\/card_n4_l26_1\.mp3$/);
+
+    // 1. First click unlocks the shared Audio instance cleanly (silent WAV)
+    initAudioUnlock();
+    expect(isAudioUnlocked()).toBe(false);
+    document.body.click();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(AudioSpy).toHaveBeenCalledTimes(1);
+    expect(playMock).toHaveBeenCalledTimes(1);
+    expect(isAudioUnlocked()).toBe(true);
+    expect(audioInstance.muted).toBe(false);
+
+    // 2. Studying cards plays /audio/{id}.mp3 using that SAME shared Audio object
+    const r1 = await playTTS('みます', {
+      cardId: 'card_n4_l26_1',
+      lang: 'ja-JP',
+      provider: 'webspeech',
+    });
+    expect(r1).toEqual({ usedProvider: 'static_audio', fallbackUsed: false });
+    expect(audioInstance.src).toBe(getCardStaticAudioUrl('card_n4_l26_1'));
+    expect(audioInstance.muted).toBe(false);
+
+    const r2 = await playTTS('しらべます', {
+      cardId: 'card_n4_l26_2',
+      lang: 'ja-JP',
+      provider: 'webspeech',
+    });
+    expect(r2).toEqual({ usedProvider: 'static_audio', fallbackUsed: false });
+    expect(audioInstance.src).toBe(getCardStaticAudioUrl('card_n4_l26_2'));
+
+    // Strictly ONE shared Audio instance was constructed across unlock and all cards
+    expect(AudioSpy).toHaveBeenCalledTimes(1);
+    expect(getSharedAudio()).toBe(audioInstance);
+  });
+
+  it('handles iOS pre-gesture NotAllowedError quietly without fallback error toast', async () => {
+    const blockedErr = new DOMException(
+      'Playback not allowed before user gesture',
+      'NotAllowedError'
+    );
+    const playMock = vi.fn().mockRejectedValue(blockedErr);
+    vi.stubGlobal(
+      'Audio',
+      vi.fn().mockImplementation(() => ({
+        play: playMock,
+        pause: vi.fn(),
+        preload: 'auto',
+        playbackRate: 1,
+        muted: false,
+        currentTime: 0,
+        src: '',
+      }))
+    );
+
+    registerStaticAudioIds(['card_n4_l26_9']);
+    const res = await playTTS('あつめます', {
+      cardId: 'card_n4_l26_9',
+      lang: 'ja-JP',
+      provider: 'webspeech',
+    });
+
+    expect(res).toEqual({ usedProvider: 'none', fallbackUsed: false });
+    expect(useToastStore.getState().toasts).toHaveLength(0);
   });
 });

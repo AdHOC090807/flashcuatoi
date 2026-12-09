@@ -78,7 +78,12 @@ export function ConjugationDrillMode({ card, showKanji, onAnswered }: Conjugatio
         <CardContent className="p-6 text-center sm:p-8 space-y-3">
           <div className="flex items-center justify-between">
             <Badge variant="default">{meta.label}</Badge>
-            <TtsButton text={card.kana || card.term} lang="ja-JP" />
+            <TtsButton
+              text={card.kana || card.term}
+              lang="ja-JP"
+              cardId={card.id}
+              audioUrl={card.audioUrl}
+            />
           </div>
 
           <h2 className="pt-2 text-3xl font-bold sm:text-4xl">
@@ -127,7 +132,12 @@ export function ConjugationDrillMode({ card, showKanji, onAnswered }: Conjugatio
                   </p>
                 </div>
               </div>
-              <TtsButton text={checked.expected} lang="ja-JP" size="sm" />
+              <TtsButton
+                text={checked.expected}
+                lang="ja-JP"
+                cardId={checked.expected === (card.kana || card.term) ? card.id : undefined}
+                size="sm"
+              />
             </div>
             <Button
               type="button"

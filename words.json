@@ -1,0 +1,6646 @@
+[
+  {
+    "id": "card_seed_1",
+    "text": "resilient",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_2",
+    "text": "ubiquitous",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_3",
+    "text": "eloquent",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_4",
+    "text": "ephemeral",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_5",
+    "text": "pragmatic",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_6",
+    "text": "meticulous",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_7",
+    "text": "mitigate",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_8",
+    "text": "catalyst",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_9",
+    "text": "ambiguous",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_10",
+    "text": "serendipity",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_11",
+    "text": "procrastinate",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_12",
+    "text": "collaborate",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_13",
+    "text": "versatile",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_14",
+    "text": "empathy",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_15",
+    "text": "inevitable",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_16",
+    "text": "coherent",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_17",
+    "text": "persevere",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_18",
+    "text": "concise",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_19",
+    "text": "innovation",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_seed_20",
+    "text": "gratitude",
+    "lang": "en-US",
+    "deckId": "deck_essential_en_vi"
+  },
+  {
+    "id": "card_ja_seed_1",
+    "text": "おはよう",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 1
+  },
+  {
+    "id": "card_ja_seed_2",
+    "text": "ありがとう",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 1
+  },
+  {
+    "id": "card_ja_seed_3",
+    "text": "みず",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 1
+  },
+  {
+    "id": "card_ja_seed_4",
+    "text": "ごはん",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 1
+  },
+  {
+    "id": "card_ja_seed_5",
+    "text": "ともだち",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 1
+  },
+  {
+    "id": "card_ja_seed_6",
+    "text": "たべる",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 2
+  },
+  {
+    "id": "card_ja_seed_7",
+    "text": "のむ",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 2
+  },
+  {
+    "id": "card_ja_seed_8",
+    "text": "いく",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 2
+  },
+  {
+    "id": "card_ja_seed_9",
+    "text": "くる",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 2
+  },
+  {
+    "id": "card_ja_seed_10",
+    "text": "みる",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 2
+  },
+  {
+    "id": "card_ja_seed_11",
+    "text": "きく",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 3
+  },
+  {
+    "id": "card_ja_seed_12",
+    "text": "よむ",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 3
+  },
+  {
+    "id": "card_ja_seed_13",
+    "text": "かく",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 3
+  },
+  {
+    "id": "card_ja_seed_14",
+    "text": "はなす",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 3
+  },
+  {
+    "id": "card_ja_seed_15",
+    "text": "おおきい",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 3
+  },
+  {
+    "id": "card_ja_seed_16",
+    "text": "ちいさい",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 4
+  },
+  {
+    "id": "card_ja_seed_17",
+    "text": "あたらしい",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 4
+  },
+  {
+    "id": "card_ja_seed_18",
+    "text": "げんき",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 4
+  },
+  {
+    "id": "card_ja_seed_19",
+    "text": "しずか",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 4
+  },
+  {
+    "id": "card_ja_seed_20",
+    "text": "コーヒー",
+    "lang": "ja-JP",
+    "deckId": "deck_essential_ja_vi",
+    "lesson": 4
+  },
+  {
+    "id": "card_n4_l26_1",
+    "text": "みます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_2",
+    "text": "さがします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_3",
+    "text": "おくれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_4",
+    "text": "まにあいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_5",
+    "text": "やります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_6",
+    "text": "ひろいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_7",
+    "text": "れんらくします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_8",
+    "text": "かたづきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_9",
+    "text": "だします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_10",
+    "text": "ちがいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_11",
+    "text": "きぶんがいい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_12",
+    "text": "きぶんがわるい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_13",
+    "text": "うんどうかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_14",
+    "text": "ぼんおどり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_15",
+    "text": "フリーマーケット",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_16",
+    "text": "ばしょ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_17",
+    "text": "ボランティア",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_18",
+    "text": "さいふ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_19",
+    "text": "ごみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_20",
+    "text": "もえるごみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_21",
+    "text": "おきば",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_22",
+    "text": "よこ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_23",
+    "text": "びん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_24",
+    "text": "かん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_25",
+    "text": "おゆ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_26",
+    "text": "ガス",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_27",
+    "text": "がいしゃ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_28",
+    "text": "こっかいぎじどう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_29",
+    "text": "へいじつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_30",
+    "text": "べん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_31",
+    "text": "こんど",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_32",
+    "text": "ずいぶん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_33",
+    "text": "ちょくせつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_34",
+    "text": "いつでも",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_35",
+    "text": "どこでも",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_36",
+    "text": "だれでも",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_37",
+    "text": "なんでも",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_38",
+    "text": "こんな",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_39",
+    "text": "そんな",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_40",
+    "text": "あんな",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_41",
+    "text": "うちゅう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_42",
+    "text": "うちゅうせん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_43",
+    "text": "うちゅうひこうし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l26_44",
+    "text": "こわい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 26
+  },
+  {
+    "id": "card_n4_l27_45",
+    "text": "かいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_46",
+    "text": "はしります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_47",
+    "text": "みえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_48",
+    "text": "きこえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_49",
+    "text": "できます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_50",
+    "text": "ひらきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_51",
+    "text": "とびます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_52",
+    "text": "つけます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_53",
+    "text": "しんぱい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_54",
+    "text": "すばらしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_55",
+    "text": "ふしぎ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_56",
+    "text": "ペット",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_57",
+    "text": "とり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_58",
+    "text": "こえ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_59",
+    "text": "なみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_60",
+    "text": "はなび",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_61",
+    "text": "けしき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_62",
+    "text": "ひるま",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_63",
+    "text": "むかし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_64",
+    "text": "どうぐ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_65",
+    "text": "じどうはんばいき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_66",
+    "text": "つうしんはんばい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_67",
+    "text": "クリーニング",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_68",
+    "text": "マンション",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_69",
+    "text": "だいどころ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_70",
+    "text": "きょうしつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_71",
+    "text": "パーティールーム",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_72",
+    "text": "ほんだな",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_73",
+    "text": "にちようだいく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_74",
+    "text": "ゆめ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_75",
+    "text": "いえ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_76",
+    "text": "まんが",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_77",
+    "text": "しゅじんこう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_78",
+    "text": "かたち",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_79",
+    "text": "ロボット",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_80",
+    "text": "ポケット",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_81",
+    "text": "そら",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_82",
+    "text": "じぶん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_83",
+    "text": "しょうらい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_84",
+    "text": "ご",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_85",
+    "text": "しか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_86",
+    "text": "ほかの",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_87",
+    "text": "はっきり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_88",
+    "text": "ほとんど",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_89",
+    "text": "いつか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_90",
+    "text": "たとえば",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l27_91",
+    "text": "じゆうに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 27
+  },
+  {
+    "id": "card_n4_l28_92",
+    "text": "うれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_93",
+    "text": "おどります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_94",
+    "text": "かみます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_95",
+    "text": "えらびます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_96",
+    "text": "かよいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_97",
+    "text": "メモします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_98",
+    "text": "おしゃべりします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_99",
+    "text": "まじめ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_100",
+    "text": "ねっしん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_101",
+    "text": "やさしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_102",
+    "text": "えらい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_103",
+    "text": "ちょうどいい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_104",
+    "text": "しゅうかん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_105",
+    "text": "けいけん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_106",
+    "text": "ちから",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_107",
+    "text": "にんき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_108",
+    "text": "いろ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_109",
+    "text": "あじ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_110",
+    "text": "ガム",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_111",
+    "text": "しなもの",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_112",
+    "text": "ねだん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_113",
+    "text": "きゅうりょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_114",
+    "text": "ボーナス",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_115",
+    "text": "ばんぐみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_116",
+    "text": "ドラマ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_117",
+    "text": "しょうせつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_118",
+    "text": "しょうせつか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_119",
+    "text": "かしゅ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_120",
+    "text": "かんりにん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_121",
+    "text": "むすこ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_122",
+    "text": "むすこさん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_123",
+    "text": "むすめ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_124",
+    "text": "むすめさん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_125",
+    "text": "ホームステイ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_126",
+    "text": "かいわ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_127",
+    "text": "おしらせ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_128",
+    "text": "ひにち",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_129",
+    "text": "たいいくかん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_130",
+    "text": "むりょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_131",
+    "text": "しばらく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_132",
+    "text": "たいてい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_133",
+    "text": "それに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_134",
+    "text": "それで",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l28_135",
+    "text": "ちょっとおねがいがあるんですが",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 28
+  },
+  {
+    "id": "card_n4_l29_136",
+    "text": "あきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_137",
+    "text": "しまります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_138",
+    "text": "つきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_139",
+    "text": "きえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_140",
+    "text": "こみます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_141",
+    "text": "すきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_142",
+    "text": "こわれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_143",
+    "text": "われます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_144",
+    "text": "おれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_145",
+    "text": "やぶれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_146",
+    "text": "よごれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_147",
+    "text": "はずれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_148",
+    "text": "とまります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_149",
+    "text": "まちがえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_150",
+    "text": "おとします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_151",
+    "text": "かかります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_152",
+    "text": "さします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_153",
+    "text": "たおれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_154",
+    "text": "もえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_155",
+    "text": "おさら",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_156",
+    "text": "おわん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_157",
+    "text": "コップ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_158",
+    "text": "ガラス",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_159",
+    "text": "ふくろ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_160",
+    "text": "えだ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_161",
+    "text": "えきいん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_162",
+    "text": "このへん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_163",
+    "text": "このくらい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_164",
+    "text": "あみだな",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_165",
+    "text": "わすれもの",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_166",
+    "text": "じしん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_167",
+    "text": "かべ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_168",
+    "text": "はり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_169",
+    "text": "えきまえ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_170",
+    "text": "にし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_171",
+    "text": "レポーター",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_172",
+    "text": "たしか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l29_173",
+    "text": "おさきにどうぞ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 29
+  },
+  {
+    "id": "card_n4_l30_174",
+    "text": "はります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_175",
+    "text": "かけます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_176",
+    "text": "かざります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_177",
+    "text": "ならべます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_178",
+    "text": "うえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_179",
+    "text": "もどします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_180",
+    "text": "まとめます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_181",
+    "text": "しまいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_182",
+    "text": "きめます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_183",
+    "text": "よしゅうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_184",
+    "text": "ふくしゅうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_185",
+    "text": "そのままにします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_186",
+    "text": "めがさめます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_187",
+    "text": "おこさん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_188",
+    "text": "じゅぎょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_189",
+    "text": "こうぎ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_190",
+    "text": "ミーティング",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_191",
+    "text": "よてい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_192",
+    "text": "よていひょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_193",
+    "text": "ガイドブック",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_194",
+    "text": "カレンダー",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_195",
+    "text": "ポスター",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_196",
+    "text": "ごみばこ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_197",
+    "text": "にんぎょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_198",
+    "text": "かびん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_199",
+    "text": "かがみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_200",
+    "text": "ひきだし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_201",
+    "text": "げんかん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_202",
+    "text": "ろうか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_203",
+    "text": "いけ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_204",
+    "text": "もとのところ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_205",
+    "text": "まわり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_206",
+    "text": "まんなか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_207",
+    "text": "すみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_208",
+    "text": "きぼう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_209",
+    "text": "ミュージカル",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_210",
+    "text": "まるい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_211",
+    "text": "うれしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_212",
+    "text": "いや",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_213",
+    "text": "つき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_214",
+    "text": "ちきゅう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_215",
+    "text": "まだ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_216",
+    "text": "ほど",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_217",
+    "text": "ごくろうさま",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l30_218",
+    "text": "それはいいですね",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 30
+  },
+  {
+    "id": "card_n4_l31_219",
+    "text": "つづけます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_220",
+    "text": "みつけます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_221",
+    "text": "とります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_222",
+    "text": "うけます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_223",
+    "text": "もうしこみます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_224",
+    "text": "きゅうけいします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_225",
+    "text": "そつぎょうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_226",
+    "text": "とじます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_227",
+    "text": "れんきゅう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_228",
+    "text": "さくぶん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_229",
+    "text": "はっぴょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_230",
+    "text": "てんらんかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_231",
+    "text": "けっこんしき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_232",
+    "text": "おそうしき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_233",
+    "text": "しき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_234",
+    "text": "ほんしゃ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_235",
+    "text": "してん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_236",
+    "text": "きょうかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_237",
+    "text": "だいがくいん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_238",
+    "text": "どうぶつえん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_239",
+    "text": "おんせん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_240",
+    "text": "おきゃくさん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_241",
+    "text": "インターネット",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_242",
+    "text": "えいがかん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_243",
+    "text": "むら",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_244",
+    "text": "とかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_245",
+    "text": "のこり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_246",
+    "text": "だれか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_247",
+    "text": "ふつうの",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_248",
+    "text": "ずっと",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l31_249",
+    "text": "つきに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 31
+  },
+  {
+    "id": "card_n4_l32_250",
+    "text": "うんどうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_251",
+    "text": "せいこうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_252",
+    "text": "しっぱいします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_253",
+    "text": "ごうかくします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_254",
+    "text": "もどります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_255",
+    "text": "やみます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_256",
+    "text": "はれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_257",
+    "text": "くもります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_258",
+    "text": "ふきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_259",
+    "text": "なおります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_260",
+    "text": "つづきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_261",
+    "text": "ひきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_262",
+    "text": "ひやします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_263",
+    "text": "こまります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_264",
+    "text": "あたります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_265",
+    "text": "じゅうぶん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_266",
+    "text": "おかしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_267",
+    "text": "うるさい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_268",
+    "text": "やけど",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_269",
+    "text": "けが",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_270",
+    "text": "せき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_271",
+    "text": "インフルエンザ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_272",
+    "text": "たいよう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_273",
+    "text": "ほし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_274",
+    "text": "かぜ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_275",
+    "text": "きた",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_276",
+    "text": "みなみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_277",
+    "text": "ひがし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_278",
+    "text": "すいどう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_279",
+    "text": "エンジン",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_280",
+    "text": "チーム",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_281",
+    "text": "こんや",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_282",
+    "text": "ゆうがた",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_283",
+    "text": "まえ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_284",
+    "text": "おそく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_285",
+    "text": "ストレス",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_286",
+    "text": "けんこう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_287",
+    "text": "れんあい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_288",
+    "text": "こいびと",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_289",
+    "text": "おかねもち",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_290",
+    "text": "ほしうらない",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_291",
+    "text": "たからくじ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_292",
+    "text": "むりをします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_293",
+    "text": "ゆっくりします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_294",
+    "text": "こんなに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_295",
+    "text": "そんなに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_296",
+    "text": "あんなに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_297",
+    "text": "もしかしたら",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l32_298",
+    "text": "それはいけませんね",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 32
+  },
+  {
+    "id": "card_n4_l33_299",
+    "text": "にげます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_300",
+    "text": "さわぎます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_301",
+    "text": "あきらめます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_302",
+    "text": "なげます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_303",
+    "text": "まもります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_304",
+    "text": "あげます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_305",
+    "text": "さげます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_306",
+    "text": "つたえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_307",
+    "text": "ちゅういします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_308",
+    "text": "はずします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_309",
+    "text": "おきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_310",
+    "text": "たすけあいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_311",
+    "text": "だめ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_312",
+    "text": "かなしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_313",
+    "text": "せき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_314",
+    "text": "マーク",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_315",
+    "text": "ボール",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_316",
+    "text": "せんたくき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_317",
+    "text": "きそく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_318",
+    "text": "しようきんし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_319",
+    "text": "たちいりきんし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_320",
+    "text": "いりぐち",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_321",
+    "text": "でぐち",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_322",
+    "text": "ひじょうぐち",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_323",
+    "text": "ほんじつきゅうぎょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_324",
+    "text": "えいぎょうちゅう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_325",
+    "text": "しようちゅう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_326",
+    "text": "ちゅうしゃいはん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_327",
+    "text": "ばっきん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_328",
+    "text": "あいさつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_329",
+    "text": "あいて",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_330",
+    "text": "きもち",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_331",
+    "text": "どういう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_332",
+    "text": "あと",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_333",
+    "text": "もともと",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l33_334",
+    "text": "もっと",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 33
+  },
+  {
+    "id": "card_n4_l34_335",
+    "text": "みがきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_336",
+    "text": "くみたてます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_337",
+    "text": "おります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_338",
+    "text": "きがつきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_339",
+    "text": "みつかります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_340",
+    "text": "しつもんします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_341",
+    "text": "のせます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_342",
+    "text": "にます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_343",
+    "text": "にえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_344",
+    "text": "ほそい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_345",
+    "text": "ふとい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_346",
+    "text": "にがい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_347",
+    "text": "スポーツクラブ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_348",
+    "text": "かぐ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_349",
+    "text": "キー",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_350",
+    "text": "シートベルト",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_351",
+    "text": "せつめいしょ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_352",
+    "text": "ず",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_353",
+    "text": "せん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_354",
+    "text": "やじるし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_355",
+    "text": "くろ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_356",
+    "text": "しろ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_357",
+    "text": "あか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_358",
+    "text": "あお",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_359",
+    "text": "こん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_360",
+    "text": "きいろ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_361",
+    "text": "ちゃいろ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_362",
+    "text": "しょうゆ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_363",
+    "text": "ソース",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_364",
+    "text": "ゆうべ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_365",
+    "text": "さっき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_366",
+    "text": "さきに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_367",
+    "text": "ちゃどう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_368",
+    "text": "おやこどんぶり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_369",
+    "text": "ざいりょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_370",
+    "text": "とりにく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_371",
+    "text": "たまねぎ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_372",
+    "text": "ちょうみりょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_373",
+    "text": "なべ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_374",
+    "text": "ひ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_375",
+    "text": "どんぶり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_376",
+    "text": "これでいいですか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l34_377",
+    "text": "いかがですか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 34
+  },
+  {
+    "id": "card_n4_l35_378",
+    "text": "さきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_379",
+    "text": "かわります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_380",
+    "text": "まじわります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_381",
+    "text": "なかよくします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_382",
+    "text": "らく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_383",
+    "text": "ただしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_384",
+    "text": "めずらしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_385",
+    "text": "くわしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_386",
+    "text": "ひつよう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_387",
+    "text": "かた",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_388",
+    "text": "むこう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_389",
+    "text": "しま",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_390",
+    "text": "みなと",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_391",
+    "text": "きんじょ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_392",
+    "text": "おくじょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_393",
+    "text": "かいがい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_394",
+    "text": "やまのぼり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_395",
+    "text": "ハイキング",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_396",
+    "text": "きかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_397",
+    "text": "きょか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_398",
+    "text": "まる",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_399",
+    "text": "そうさ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_400",
+    "text": "ほうほう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_401",
+    "text": "せつび",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_402",
+    "text": "カーテン",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_403",
+    "text": "ひも",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_404",
+    "text": "ふた",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_405",
+    "text": "は",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_406",
+    "text": "きょく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_407",
+    "text": "たのしみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_408",
+    "text": "やこうバス",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_409",
+    "text": "りょこうしゃ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_410",
+    "text": "ことわざ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_411",
+    "text": "はじめに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l35_412",
+    "text": "それなら",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 35
+  },
+  {
+    "id": "card_n4_l36_413",
+    "text": "とどきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_414",
+    "text": "でます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_415",
+    "text": "あいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_416",
+    "text": "ちょきんします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_417",
+    "text": "すぎます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_418",
+    "text": "なれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_419",
+    "text": "くさります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_420",
+    "text": "チャレンジします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_421",
+    "text": "はこびます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_422",
+    "text": "あんぜん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_423",
+    "text": "とくべつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_424",
+    "text": "けんどう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_425",
+    "text": "じゅうどう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_426",
+    "text": "ラッシュ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_427",
+    "text": "すいえい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_428",
+    "text": "のりもの",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_429",
+    "text": "れきし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_430",
+    "text": "せいき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_431",
+    "text": "きしゃ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_432",
+    "text": "きせん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_433",
+    "text": "とおく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_434",
+    "text": "まいしゅう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_435",
+    "text": "まいつき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_436",
+    "text": "まいとし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_437",
+    "text": "このごろ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_438",
+    "text": "やっと",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_439",
+    "text": "かなり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_440",
+    "text": "かならず",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_441",
+    "text": "ぜったいに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_442",
+    "text": "じょうずに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_443",
+    "text": "できるだけ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_444",
+    "text": "このあいだ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l36_445",
+    "text": "ずつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 36
+  },
+  {
+    "id": "card_n4_l37_446",
+    "text": "ほめます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_447",
+    "text": "しかります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_448",
+    "text": "さそいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_449",
+    "text": "おこします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_450",
+    "text": "しょうたいします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_451",
+    "text": "たのみます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_452",
+    "text": "とります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_453",
+    "text": "ふみます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_454",
+    "text": "こわします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_455",
+    "text": "よごします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_456",
+    "text": "おこないます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_457",
+    "text": "ゆしゅつします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_458",
+    "text": "ゆにゅうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_459",
+    "text": "ほんやくします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_460",
+    "text": "はつめいします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_461",
+    "text": "はっけんします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_462",
+    "text": "せっけいします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_463",
+    "text": "うめたてます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_464",
+    "text": "こめ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_465",
+    "text": "むぎ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_466",
+    "text": "せきゆ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_467",
+    "text": "げんりょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_468",
+    "text": "デート",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_469",
+    "text": "どろぼう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_470",
+    "text": "けいかん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_471",
+    "text": "けんちくか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_472",
+    "text": "かがくしゃ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_473",
+    "text": "まんがか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_474",
+    "text": "ぎじゅつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_475",
+    "text": "せかいじゅう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_476",
+    "text": "おさけ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_477",
+    "text": "おまつり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_478",
+    "text": "きん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_479",
+    "text": "によって",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l37_480",
+    "text": "よかったですね",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 37
+  },
+  {
+    "id": "card_n4_l38_481",
+    "text": "そだてます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_482",
+    "text": "なくなります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_483",
+    "text": "にゅういんします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_484",
+    "text": "たいいんします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_485",
+    "text": "いれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_486",
+    "text": "きります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_487",
+    "text": "かけます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_488",
+    "text": "せいりします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_489",
+    "text": "おします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_490",
+    "text": "にています",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_491",
+    "text": "せわをします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_492",
+    "text": "けんかします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_493",
+    "text": "きもちがいい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_494",
+    "text": "きもちがわるい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_495",
+    "text": "おとなしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_496",
+    "text": "おおきな",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_497",
+    "text": "ちいさな",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_498",
+    "text": "あかちゃん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_499",
+    "text": "しょうがっこう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_500",
+    "text": "ちゅうがっこう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_501",
+    "text": "かいがん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_502",
+    "text": "うそ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_503",
+    "text": "しょるい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_504",
+    "text": "でんげん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_505",
+    "text": "かいらん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_506",
+    "text": "けんきゅうしつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_507",
+    "text": "はんこ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_508",
+    "text": "ふたご",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_509",
+    "text": "しまい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_510",
+    "text": "せいかく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_511",
+    "text": "クラス",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_512",
+    "text": "てん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_513",
+    "text": "じかんがたちます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_514",
+    "text": "きちんと",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_515",
+    "text": "いけない",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l38_516",
+    "text": "おさきに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 38
+  },
+  {
+    "id": "card_n4_l39_517",
+    "text": "こたえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_518",
+    "text": "たおれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_519",
+    "text": "やけます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_520",
+    "text": "とおります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_521",
+    "text": "しにます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_522",
+    "text": "びっくりします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_523",
+    "text": "がっかりします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_524",
+    "text": "あんしんします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_525",
+    "text": "ちこくします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_526",
+    "text": "そうたいします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_527",
+    "text": "りこんします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_528",
+    "text": "うかがいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_529",
+    "text": "ぶつかります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_530",
+    "text": "ならびます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_531",
+    "text": "せいようかします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_532",
+    "text": "あいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_533",
+    "text": "ふくざつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_534",
+    "text": "じゃま",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_535",
+    "text": "きたない",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_536",
+    "text": "はずかしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_537",
+    "text": "たいふう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_538",
+    "text": "かじ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_539",
+    "text": "じこ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_540",
+    "text": "おみあい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_541",
+    "text": "でんわだい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_542",
+    "text": "だい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_543",
+    "text": "フロント",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_544",
+    "text": "ごうしつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_545",
+    "text": "あせ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_546",
+    "text": "タオル",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_547",
+    "text": "せっけん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_548",
+    "text": "おおぜい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_549",
+    "text": "トラック",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_550",
+    "text": "おとな",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_551",
+    "text": "ようふく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_552",
+    "text": "せいじんしき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_553",
+    "text": "とちゅうで",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_554",
+    "text": "いまでは",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l39_555",
+    "text": "おつかれさまでした",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 39
+  },
+  {
+    "id": "card_n4_l40_556",
+    "text": "かぞえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_557",
+    "text": "はかります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_558",
+    "text": "たしかめます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_559",
+    "text": "しゅっぱつします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_560",
+    "text": "とうちゃくします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_561",
+    "text": "よいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_562",
+    "text": "つみます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_563",
+    "text": "うごかします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_564",
+    "text": "てにいれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_565",
+    "text": "きけん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_566",
+    "text": "ぼうねんかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_567",
+    "text": "しんねんかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_568",
+    "text": "にじかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_569",
+    "text": "たいかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_570",
+    "text": "マラソン",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_571",
+    "text": "コンテスト",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_572",
+    "text": "おもて",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_573",
+    "text": "うら",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_574",
+    "text": "へんじ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_575",
+    "text": "もうしこみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_576",
+    "text": "ほんとう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_577",
+    "text": "まちがい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_578",
+    "text": "きず",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_579",
+    "text": "ズボン",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_580",
+    "text": "ながさ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_581",
+    "text": "おもさ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_582",
+    "text": "たかさ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_583",
+    "text": "おおきさ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_584",
+    "text": "びん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_585",
+    "text": "ごう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_586",
+    "text": "いじょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_587",
+    "text": "いか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_588",
+    "text": "テスト",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_589",
+    "text": "せいせき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_590",
+    "text": "ようす",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_591",
+    "text": "じけん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_592",
+    "text": "オートバイ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_593",
+    "text": "ばくだん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_594",
+    "text": "うんてんしゅ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_595",
+    "text": "はんにん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_596",
+    "text": "さあ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_597",
+    "text": "どうでしょうか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_598",
+    "text": "ところで",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_599",
+    "text": "きゅうに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l40_600",
+    "text": "いっしょうけんめい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 40
+  },
+  {
+    "id": "card_n4_l41_601",
+    "text": "いただきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_602",
+    "text": "くださいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_603",
+    "text": "やります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_604",
+    "text": "よびます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_605",
+    "text": "とりかえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_606",
+    "text": "しんせつにします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_607",
+    "text": "あずかります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_608",
+    "text": "たすかります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_609",
+    "text": "いじめます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_610",
+    "text": "たすけます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_611",
+    "text": "くらします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_612",
+    "text": "かわいい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_613",
+    "text": "おいわい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_614",
+    "text": "おとしだま",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_615",
+    "text": "おみまい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_616",
+    "text": "きょうみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_617",
+    "text": "じょうほう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_618",
+    "text": "ぶんぽう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_619",
+    "text": "はつおん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_620",
+    "text": "さる",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_621",
+    "text": "えさ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_622",
+    "text": "おもちゃ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_623",
+    "text": "えほん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_624",
+    "text": "えはがき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_625",
+    "text": "ドライバー",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_626",
+    "text": "ハンカチ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_627",
+    "text": "くつした",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_628",
+    "text": "てぶくろ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_629",
+    "text": "ゆびわ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_630",
+    "text": "バッグ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_631",
+    "text": "そふ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_632",
+    "text": "そぼ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_633",
+    "text": "まご",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_634",
+    "text": "おじ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_635",
+    "text": "おじさん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_636",
+    "text": "おば",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_637",
+    "text": "おばさん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_638",
+    "text": "おととし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_639",
+    "text": "むかしばなし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_640",
+    "text": "かめ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_641",
+    "text": "おしろ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_642",
+    "text": "おひめさま",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_643",
+    "text": "りく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_644",
+    "text": "けむり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_645",
+    "text": "まっしろ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_646",
+    "text": "なかみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_647",
+    "text": "せんじつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l41_648",
+    "text": "もうしわけありません",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 41
+  },
+  {
+    "id": "card_n4_l42_649",
+    "text": "つつみます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_650",
+    "text": "わかします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_651",
+    "text": "まぜます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_652",
+    "text": "けいさんします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_653",
+    "text": "あつい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_654",
+    "text": "うすい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_655",
+    "text": "べんごし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_656",
+    "text": "おんがくか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_657",
+    "text": "きょういく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_658",
+    "text": "ぶんか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_659",
+    "text": "しゃかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_660",
+    "text": "ほうりつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_661",
+    "text": "せんそう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_662",
+    "text": "へいわ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_663",
+    "text": "もくてき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_664",
+    "text": "ろんぶん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_665",
+    "text": "かんけい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_666",
+    "text": "ミキサー",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_667",
+    "text": "やかん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_668",
+    "text": "せんぬき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_669",
+    "text": "かんきり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_670",
+    "text": "かんづめ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_671",
+    "text": "ふろしき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_672",
+    "text": "そろばん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_673",
+    "text": "たいおんけい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_674",
+    "text": "こくれん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_675",
+    "text": "ローン",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_676",
+    "text": "セット",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_677",
+    "text": "カップラーメン",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_678",
+    "text": "インスタントラーメン",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_679",
+    "text": "しょくひん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_680",
+    "text": "ちょうさ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_681",
+    "text": "なぜ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_682",
+    "text": "いまや",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l42_683",
+    "text": "のかわりに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 42
+  },
+  {
+    "id": "card_n4_l43_684",
+    "text": "ふえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_685",
+    "text": "へります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_686",
+    "text": "あがります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_687",
+    "text": "さがります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_688",
+    "text": "きれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_689",
+    "text": "とれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_690",
+    "text": "おちます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_691",
+    "text": "なくなります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_692",
+    "text": "じょうぶ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_693",
+    "text": "へん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_694",
+    "text": "しあわせ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_695",
+    "text": "うまい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_696",
+    "text": "まずい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_697",
+    "text": "つまらない",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_698",
+    "text": "ガソリン",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_699",
+    "text": "だんぼう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_700",
+    "text": "れいぼう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_701",
+    "text": "センス",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_702",
+    "text": "ばら",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_703",
+    "text": "ドライブ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_704",
+    "text": "かいいん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_705",
+    "text": "てきとう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_706",
+    "text": "ねんれい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_707",
+    "text": "しゅうにゅう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_708",
+    "text": "いまにも",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_709",
+    "text": "ぴったり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l43_710",
+    "text": "そのうえ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 43
+  },
+  {
+    "id": "card_n4_l44_711",
+    "text": "なきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_712",
+    "text": "わらいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_713",
+    "text": "かわきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_714",
+    "text": "ぬれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_715",
+    "text": "すべります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_716",
+    "text": "ちょうせつします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_717",
+    "text": "いやがります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_718",
+    "text": "わかれます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_719",
+    "text": "ていねい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_720",
+    "text": "こまかい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_721",
+    "text": "こい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_722",
+    "text": "くうき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_723",
+    "text": "なみだ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_724",
+    "text": "わしょく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_725",
+    "text": "ようしょく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_726",
+    "text": "おかず",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_727",
+    "text": "りょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_728",
+    "text": "ばい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_729",
+    "text": "はんぶん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_730",
+    "text": "シングル",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_731",
+    "text": "ツイン",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_732",
+    "text": "たんす",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_733",
+    "text": "せんたくもの",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_734",
+    "text": "りゆう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_735",
+    "text": "カット",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_736",
+    "text": "シャンプー",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_737",
+    "text": "ショート",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_738",
+    "text": "じゅんじょ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_739",
+    "text": "ひょうげん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_740",
+    "text": "えんぎがわるい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l44_741",
+    "text": "どうなさいますか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 44
+  },
+  {
+    "id": "card_n4_l45_742",
+    "text": "あやまります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_743",
+    "text": "しんじます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_744",
+    "text": "よういします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_745",
+    "text": "キャンセルします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_746",
+    "text": "ゆうしょうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_747",
+    "text": "ねむります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_748",
+    "text": "なります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_749",
+    "text": "セットします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_750",
+    "text": "うまくいきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_751",
+    "text": "ほしょうしょ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_752",
+    "text": "りょうしゅうしょ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_753",
+    "text": "おくりもの",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_754",
+    "text": "まちがいでんわ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_755",
+    "text": "キャンプ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_756",
+    "text": "かかり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_757",
+    "text": "かかりいん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_758",
+    "text": "ちゅうし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_759",
+    "text": "レバー",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_760",
+    "text": "さつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_761",
+    "text": "コース",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_762",
+    "text": "スタート",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_763",
+    "text": "なやみ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_764",
+    "text": "めざましどけい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_765",
+    "text": "だいがくせい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_766",
+    "text": "かいとう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_767",
+    "text": "ちゃんと",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_768",
+    "text": "それでも",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l45_769",
+    "text": "たのしみにしています",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 45
+  },
+  {
+    "id": "card_n4_l46_770",
+    "text": "やきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_771",
+    "text": "わたします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_772",
+    "text": "かえってきます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_773",
+    "text": "むかいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_774",
+    "text": "てにいります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_775",
+    "text": "にゅうりょくします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_776",
+    "text": "るす",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_777",
+    "text": "たくはいびん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_778",
+    "text": "げんいん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_779",
+    "text": "ちゅうしゃ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_780",
+    "text": "しょくよく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_781",
+    "text": "パンフレット",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_782",
+    "text": "ステレオ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_783",
+    "text": "ガスレンジ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_784",
+    "text": "ぐあい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_785",
+    "text": "ちしき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_786",
+    "text": "ほうこ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_787",
+    "text": "システム",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_788",
+    "text": "キーワード",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_789",
+    "text": "いちぶぶん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_790",
+    "text": "びょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_791",
+    "text": "こちら",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_792",
+    "text": "ちょうど",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_793",
+    "text": "たったいま",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l46_794",
+    "text": "おまたせしました",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 46
+  },
+  {
+    "id": "card_n4_l47_795",
+    "text": "あつまります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_796",
+    "text": "ながいきします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_797",
+    "text": "こんやくします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_798",
+    "text": "しりあいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_799",
+    "text": "くらべます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_800",
+    "text": "ひどい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_801",
+    "text": "てんきよほう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_802",
+    "text": "じっけん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_803",
+    "text": "じんこう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_804",
+    "text": "におい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_805",
+    "text": "かがく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_806",
+    "text": "いがく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_807",
+    "text": "ぶんがく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_808",
+    "text": "パトカー",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_809",
+    "text": "きゅうきゅうしゃ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_810",
+    "text": "さんせい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_811",
+    "text": "はんたい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_812",
+    "text": "だんせい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_813",
+    "text": "じょせい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_814",
+    "text": "へいきんじゅみょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_815",
+    "text": "はかせ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_816",
+    "text": "のう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_817",
+    "text": "ホルモン",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_818",
+    "text": "けしょうひん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_819",
+    "text": "けしょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_820",
+    "text": "しらべ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_821",
+    "text": "どうも",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l47_822",
+    "text": "によると",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 47
+  },
+  {
+    "id": "card_n4_l48_823",
+    "text": "おろします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_824",
+    "text": "とどけます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_825",
+    "text": "たのしみます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_826",
+    "text": "きょうそうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_827",
+    "text": "とらえます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_828",
+    "text": "きびしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_829",
+    "text": "うつくしい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_830",
+    "text": "じゅく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_831",
+    "text": "スケジュール",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_832",
+    "text": "せいと",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_833",
+    "text": "もの",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_834",
+    "text": "にゅうかん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_835",
+    "text": "さいにゅうこくビザ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_836",
+    "text": "えいぎょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_837",
+    "text": "かわり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_838",
+    "text": "スピード",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_839",
+    "text": "サーカス",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_840",
+    "text": "げい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_841",
+    "text": "すがた",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_842",
+    "text": "こころ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_843",
+    "text": "ひさしぶり",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_844",
+    "text": "それまでに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_845",
+    "text": "かまいません",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l48_846",
+    "text": "にとって",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 48
+  },
+  {
+    "id": "card_n4_l49_847",
+    "text": "りようします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_848",
+    "text": "つとめます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_849",
+    "text": "すごします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_850",
+    "text": "いらっしゃいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_851",
+    "text": "めしあがります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_852",
+    "text": "おっしゃいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_853",
+    "text": "なさいます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_854",
+    "text": "ごらんになります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_855",
+    "text": "ごぞんじです",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_856",
+    "text": "じゅしょうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_857",
+    "text": "はいざら",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_858",
+    "text": "りょかん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_859",
+    "text": "かいじょう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_860",
+    "text": "バスてい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_861",
+    "text": "ぼうえき",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_862",
+    "text": "さま",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_863",
+    "text": "かえりに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_864",
+    "text": "たまに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_865",
+    "text": "ちっとも",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_866",
+    "text": "えんりょなく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_867",
+    "text": "こうし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_868",
+    "text": "さくひん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_869",
+    "text": "さっか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_870",
+    "text": "ちょうなん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_871",
+    "text": "しょうがい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_872",
+    "text": "さっきょく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_873",
+    "text": "かつどう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_874",
+    "text": "せかいてきに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_875",
+    "text": "しつれいいたします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_876",
+    "text": "よろしくおつたえください",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l49_877",
+    "text": "それでは",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 49
+  },
+  {
+    "id": "card_n4_l50_878",
+    "text": "まいります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_879",
+    "text": "おります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_880",
+    "text": "もうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_881",
+    "text": "いたします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_882",
+    "text": "はいけんします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_883",
+    "text": "ぞんじます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_884",
+    "text": "おめにかかります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_885",
+    "text": "ございます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_886",
+    "text": "きんちょうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_887",
+    "text": "ほうそうします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_888",
+    "text": "とります",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_889",
+    "text": "かないます",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_890",
+    "text": "きょうりょくします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_891",
+    "text": "かんしゃします",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_892",
+    "text": "わたくし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_893",
+    "text": "ガイド",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_894",
+    "text": "おたく",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_895",
+    "text": "こうがい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_896",
+    "text": "アルバム",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_897",
+    "text": "さらいしゅう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_898",
+    "text": "さらいげつ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_899",
+    "text": "さらいねん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_900",
+    "text": "はんとし",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_901",
+    "text": "さいしょに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_902",
+    "text": "さいごに",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_903",
+    "text": "ただいま",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_904",
+    "text": "しょうきん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_905",
+    "text": "しぜん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_906",
+    "text": "きりん",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_907",
+    "text": "ぞう",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_908",
+    "text": "ころ",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_909",
+    "text": "おれい",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_910",
+    "text": "けいご",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_911",
+    "text": "こころから",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  },
+  {
+    "id": "card_n4_l50_912",
+    "text": "ひとことよろしいでしょうか",
+    "lang": "ja-JP",
+    "deckId": "deck_minna_n4_26_50",
+    "lesson": 50
+  }
+]

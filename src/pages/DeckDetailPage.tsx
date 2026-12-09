@@ -457,6 +457,7 @@ export function DeckDetailPage() {
                 <TtsButton
                   text={isJapanese ? card.kana || card.term : card.term}
                   lang={isJapanese ? 'ja-JP' : undefined}
+                  cardId={card.id}
                   audioUrl={card.audioUrl}
                   size="icon"
                 />

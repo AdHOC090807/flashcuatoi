@@ -1,3 +1,4 @@
+import { STATIC_AUDIO_IDS } from 'virtual:static-audio-ids';
 import { db, getDefaultTTSProvider } from '@/db';
 import { useToastStore } from '@/store/useToastStore';
 import type { TTSProviderType, UserSettings } from '@/types';
@@ -6,7 +7,9 @@ export interface TTSOptions {
   voiceURI?: string;
   lang?: string;
   rate?: number;
+  cardId?: string;
   audioUrl?: string;
+  preferStaticAudio?: boolean;
   provider?: TTSProviderType;
   proxyUrl?: string;
   elevenLabsApiKey?: string;
@@ -17,15 +20,51 @@ export interface TTSOptions {
 }
 
 export interface TTSPlaybackResult {
-  usedProvider: 'card_audio' | 'idb_cache' | 'proxy' | 'elevenlabs_byok' | 'webspeech' | 'none';
+  usedProvider:
+    | 'card_audio'
+    | 'static_audio'
+    | 'idb_cache'
+    | 'proxy'
+    | 'elevenlabs_byok'
+    | 'webspeech'
+    | 'none';
   fallbackUsed: boolean;
   error?: string;
 }
+
+// Tiny valid silent WAV used to unlock the single shared Audio element on the user's first tap (iOS/iPadOS)
+const SILENT_AUDIO_DATA_URI =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+const staticAudioIdSet = new Set<string>(STATIC_AUDIO_IDS);
 
 let activeController: AbortController | null = null;
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 let sharedAudio: HTMLAudioElement | null = null;
 let activeObjectUrl: string | null = null;
+let playbackSeq = 0;
+let audioUnlocked = false;
+let unlockListenersAttached = false;
+let unlockInFlight = false;
+let gestureSawRealPlay = false;
+
+export function hasStaticCardAudio(cardId?: string): boolean {
+  const id = cardId?.trim();
+  return Boolean(id && staticAudioIdSet.has(id));
+}
+
+export function getCardStaticAudioUrl(cardId: string): string {
+  const rawBase = import.meta.env.BASE_URL || '/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+  return `${base}audio/${encodeURIComponent(cardId.trim())}.mp3`;
+}
+
+export function registerStaticAudioIds(ids: Iterable<string>): void {
+  for (const id of ids) {
+    const clean = id.trim();
+    if (clean) staticAudioIdSet.add(clean);
+  }
+}
 
 export function getProxyUrl(): string {
   return (import.meta.env.VITE_TTS_PROXY_URL || '').trim().replace(/\/+$/, '');
@@ -108,7 +147,6 @@ function cleanupActiveAudio(): void {
   if (sharedAudio) {
     try {
       sharedAudio.pause();
-      sharedAudio.removeAttribute('src');
     } catch {
       // Ignore cleanup errors
     }
@@ -134,13 +172,120 @@ export function stopSpeaking(): void {
   }
 }
 
-function getSharedAudio(): HTMLAudioElement | null {
+export function getSharedAudio(): HTMLAudioElement | null {
   if (typeof Audio === 'undefined') return null;
   if (!sharedAudio) {
     sharedAudio = new Audio();
     sharedAudio.preload = 'auto';
+    (sharedAudio as HTMLAudioElement & { playsInline?: boolean }).playsInline = true;
   }
   return sharedAudio;
+}
+
+function handleGestureCaptureStart(): void {
+  gestureSawRealPlay = false;
+}
+
+function detachUnlockListeners(): void {
+  if (!unlockListenersAttached || typeof document === 'undefined') return;
+  document.removeEventListener('click', handleGestureCaptureStart, true);
+  document.removeEventListener('keydown', handleGestureCaptureStart, true);
+  document.removeEventListener('touchend', handleFirstInteraction, false);
+  document.removeEventListener('click', handleFirstInteraction, false);
+  document.removeEventListener('keydown', handleFirstInteraction, false);
+  unlockListenersAttached = false;
+}
+
+export function isAudioUnlocked(): boolean {
+  return audioUnlocked;
+}
+
+export function unlockSharedAudio(): Promise<boolean> {
+  if (audioUnlocked) {
+    detachUnlockListeners();
+    return Promise.resolve(true);
+  }
+  const audio = getSharedAudio();
+  if (!audio) return Promise.resolve(false);
+  if (unlockInFlight) return Promise.resolve(false);
+
+  unlockInFlight = true;
+  const unlockSeq = ++playbackSeq;
+  const prevMuted = Boolean(audio.muted);
+  audio.muted = true;
+  audio.playbackRate = 1;
+  audio.src = SILENT_AUDIO_DATA_URI;
+
+  try {
+    const playResult = audio.play();
+    return Promise.resolve(playResult)
+      .then(() => {
+        audioUnlocked = true;
+        unlockInFlight = false;
+        if (playbackSeq === unlockSeq) {
+          try {
+            audio.pause();
+          } catch {
+            // Ignore pause errors on unlocked element
+          }
+          audio.muted = prevMuted;
+        }
+        detachUnlockListeners();
+        return true;
+      })
+      .catch(() => {
+        unlockInFlight = false;
+        if (playbackSeq === unlockSeq) {
+          audio.muted = prevMuted;
+        }
+        return false;
+      });
+  } catch {
+    unlockInFlight = false;
+    if (playbackSeq === unlockSeq) {
+      audio.muted = prevMuted;
+    }
+    return Promise.resolve(false);
+  }
+}
+
+function handleFirstInteraction(event: Event): void {
+  if (audioUnlocked) {
+    detachUnlockListeners();
+    return;
+  }
+  const target = event.target instanceof Element ? event.target : null;
+  if (event.type === 'touchend' && target?.closest('[data-tts-trigger="true"]')) {
+    return;
+  }
+  if ((event.type === 'click' || event.type === 'keydown') && gestureSawRealPlay) {
+    return;
+  }
+  void unlockSharedAudio();
+}
+
+export function initAudioUnlock(): void {
+  if (audioUnlocked || unlockListenersAttached || typeof document === 'undefined') return;
+  unlockListenersAttached = true;
+  document.addEventListener('click', handleGestureCaptureStart, { capture: true, passive: true });
+  document.addEventListener('keydown', handleGestureCaptureStart, { capture: true, passive: true });
+  document.addEventListener('touchend', handleFirstInteraction, { capture: false, passive: true });
+  document.addEventListener('click', handleFirstInteraction, { capture: false, passive: true });
+  document.addEventListener('keydown', handleFirstInteraction, { capture: false, passive: true });
+}
+
+export function resetTTSForTests(): void {
+  stopSpeaking();
+  detachUnlockListeners();
+  sharedAudio = null;
+  playbackSeq = 0;
+  audioUnlocked = false;
+  unlockInFlight = false;
+  gestureSawRealPlay = false;
+  staticAudioIdSet.clear();
+  for (const id of STATIC_AUDIO_IDS) {
+    staticAudioIdSet.add(id);
+  }
 }
 
 async function playAudioSource(src: string, rate: number): Promise<void> {
@@ -148,9 +293,31 @@ async function playAudioSource(src: string, rate: number): Promise<void> {
   if (!audio) {
     throw new Error('HTMLAudioElement is unavailable in this environment');
   }
+  const playToken = ++playbackSeq;
+  gestureSawRealPlay = true;
+  if (activeObjectUrl && src !== activeObjectUrl) {
+    URL.revokeObjectURL(activeObjectUrl);
+    activeObjectUrl = null;
+  }
+  try {
+    audio.pause();
+  } catch {
+    // Ignore pause errors before playing new src
+  }
+  audio.muted = false;
   audio.playbackRate = Math.min(2, Math.max(0.5, rate || 1));
   audio.src = src;
+  try {
+    audio.currentTime = 0;
+  } catch {
+    // Ignore InvalidStateError before metadata is loaded
+  }
   await audio.play();
+  if (playbackSeq === playToken) {
+    audioUnlocked = true;
+    unlockInFlight = false;
+    detachUnlockListeners();
+  }
 }
 
 async function playAudioBytes(buffer: ArrayBuffer, mimeType: string, rate: number): Promise<void> {
@@ -301,14 +468,45 @@ export async function playTTS(text: string, options: TTSOptions = {}): Promise<T
 
   options.onStatusChange?.('loading');
 
-  // 1. Card-attached audioUrl
+  // Ensure first-interaction unlock listener is active even if playTTS is invoked outside App mount
+  initAudioUnlock();
+
+  // 1. Card-attached custom audioUrl
   if (options.audioUrl?.trim()) {
     try {
       await playAudioSource(options.audioUrl.trim(), rate);
       options.onStatusChange?.('playing');
       return { usedProvider: 'card_audio', fallbackUsed: false };
-    } catch {
+    } catch (err) {
+      if (signal.aborted || (err instanceof DOMException && err.name === 'AbortError')) {
+        options.onStatusChange?.('idle');
+        return { usedProvider: 'none', fallbackUsed: false };
+      }
+      if (err instanceof DOMException && err.name === 'NotAllowedError') {
+        options.onStatusChange?.('idle');
+        return { usedProvider: 'none', fallbackUsed: false };
+      }
       // Continue down fallback chain
+    }
+  }
+
+  // 2. Pre-generated static MP3 at /audio/{id}.mp3 via the shared unlocked Audio instance
+  const cardId = options.cardId?.trim();
+  if (cardId && (options.preferStaticAudio || hasStaticCardAudio(cardId))) {
+    try {
+      await playAudioSource(getCardStaticAudioUrl(cardId), rate);
+      options.onStatusChange?.('playing');
+      return { usedProvider: 'static_audio', fallbackUsed: false };
+    } catch (err) {
+      if (signal.aborted || (err instanceof DOMException && err.name === 'AbortError')) {
+        options.onStatusChange?.('idle');
+        return { usedProvider: 'none', fallbackUsed: false };
+      }
+      if (err instanceof DOMException && err.name === 'NotAllowedError') {
+        options.onStatusChange?.('idle');
+        return { usedProvider: 'none', fallbackUsed: false };
+      }
+      // Missing or unplayable static MP3 -> fall back to dynamic TTS chain
     }
   }
 

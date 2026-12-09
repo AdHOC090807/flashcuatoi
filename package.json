@@ -13,7 +13,9 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "audio:export-words": "node scripts/export-words.mjs",
+    "audio:generate": "node scripts/generate-audio.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-jp": "^5.3.1",

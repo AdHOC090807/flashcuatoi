@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { db } from '@/db';
 import { seedDatabaseIfEmpty } from '@/db/seed';
+import { initAudioUnlock } from '@/features/tts';
 import { useTheme } from '@/hooks/useTheme';
 import { useAppStore } from '@/store/useAppStore';
 import { ErrorBoundary } from '@/components/layout/ErrorBoundary';
@@ -29,6 +30,10 @@ function Bootstrapper() {
   const settings = useLiveQuery(() => db.settings.get('default'));
 
   useTheme(settings?.theme ?? 'system');
+
+  useEffect(() => {
+    initAudioUnlock();
+  }, []);
 
   useEffect(() => {
     let mounted = true;

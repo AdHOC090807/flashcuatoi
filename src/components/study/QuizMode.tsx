@@ -44,6 +44,7 @@ export function QuizMode({
     setSelectedId(null);
     if (ttsAutoplay || direction === 'listen_to_term') {
       debouncedPlayTTS(spokenTerm, {
+        cardId: card.id,
         voiceURI: settings?.ttsVoiceURI,
         lang: ttsLang,
         rate: settings?.ttsRate ?? 1.0,
@@ -142,14 +143,21 @@ export function QuizMode({
             <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               {pickJapaneseOption ? t('japanese.chooseKana') : t('study.quizPrompt')}
             </span>
-            <TtsButton text={spokenTerm} lang={ttsLang} audioUrl={card.audioUrl} />
+            <TtsButton text={spokenTerm} lang={ttsLang} cardId={card.id} audioUrl={card.audioUrl} />
           </div>
 
           {direction === 'meaning_to_term' && isJapanese ? (
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl">{card.meaning}</h2>
           ) : direction === 'listen_to_term' && isJapanese ? (
             <div className="mt-4 flex flex-col items-center gap-2">
-              <TtsButton text={spokenTerm} lang="ja-JP" size="lg" label={t('study.listenPlay')} />
+              <TtsButton
+                text={spokenTerm}
+                lang="ja-JP"
+                cardId={card.id}
+                audioUrl={card.audioUrl}
+                size="lg"
+                label={t('study.listenPlay')}
+              />
             </div>
           ) : isJapanese ? (
             <>

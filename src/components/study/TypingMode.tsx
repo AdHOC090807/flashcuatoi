@@ -49,6 +49,7 @@ export function TypingMode({
     inputRef.current?.focus();
     if (ttsAutoplay || direction === 'listen_to_term') {
       debouncedPlayTTS(spokenTerm, {
+        cardId: card.id,
         voiceURI: settings?.ttsVoiceURI,
         lang: ttsLang,
         rate: settings?.ttsRate ?? 1.0,
@@ -98,7 +99,7 @@ export function TypingMode({
                 ? t('japanese.typingKanaOrRomaji')
                 : t('study.typingPrompt')}
             </span>
-            <TtsButton text={spokenTerm} lang={ttsLang} audioUrl={card.audioUrl} />
+            <TtsButton text={spokenTerm} lang={ttsLang} cardId={card.id} audioUrl={card.audioUrl} />
           </div>
 
           {expectMeaning ? (
@@ -107,7 +108,14 @@ export function TypingMode({
             </h2>
           ) : isJapanese && direction === 'listen_to_term' ? (
             <div className="mt-4 flex flex-col items-center gap-2">
-              <TtsButton text={spokenTerm} lang="ja-JP" size="lg" label={t('study.listenPlay')} />
+              <TtsButton
+                text={spokenTerm}
+                lang="ja-JP"
+                cardId={card.id}
+                audioUrl={card.audioUrl}
+                size="lg"
+                label={t('study.listenPlay')}
+              />
             </div>
           ) : (
             <h2 className="mt-4 text-2xl font-bold sm:text-3xl">{card.meaning}</h2>
