@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const DEFAULT_VOICE_ID = '21m00Tcm4TlvDq8ikWAM';
+export const DEFAULT_VOICE_ID = 'EXAVITQu4vr4xnSDxMaL';
 export const DEFAULT_MODEL_ID = 'eleven_multilingual_v2';
 export const DEFAULT_OUTPUT_FORMAT = 'mp3_44100_128';
 

@@ -394,7 +394,7 @@ export class ElevenLabsBYOKProvider {
     if (!params.apiKey.trim()) {
       throw new Error('ElevenLabs API key is missing');
     }
-    const voiceId = params.voiceId?.trim() || '21m00Tcm4TlvDq8ikWAM';
+    const voiceId = params.voiceId?.trim() || 'EXAVITQu4vr4xnSDxMaL';
     const model = params.model?.trim() || 'eleven_multilingual_v2';
 
     const response = await fetch(
@@ -461,7 +461,7 @@ export async function playTTS(text: string, options: TTSOptions = {}): Promise<T
   const signal = options.signal ?? controller.signal;
   const rate = options.rate ?? 1.0;
   const lang = options.lang || 'en-US';
-  const voiceId = options.elevenLabsVoiceId || '21m00Tcm4TlvDq8ikWAM';
+  const voiceId = options.elevenLabsVoiceId || 'EXAVITQu4vr4xnSDxMaL';
   const model = options.elevenLabsModel || 'eleven_multilingual_v2';
   const proxyUrl = options.proxyUrl ?? getProxyUrl();
   const provider: TTSProviderType = options.provider ?? (proxyUrl ? 'proxy' : 'webspeech');

@@ -126,7 +126,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   autoReadOnArrival: true,
   ttsProvider: getDefaultTTSProvider(),
   elevenLabsApiKey: '',
-  elevenLabsVoiceId: '21m00Tcm4TlvDq8ikWAM',
+  elevenLabsVoiceId: 'EXAVITQu4vr4xnSDxMaL',
   elevenLabsModel: 'eleven_multilingual_v2',
   showKanji: false,
   swipeEnabled: true,

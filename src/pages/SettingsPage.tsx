@@ -389,7 +389,7 @@ export function SettingsPage() {
                   id="el-voice"
                   value={settings.elevenLabsVoiceId || ''}
                   onChange={(e) => void updateSettings({ elevenLabsVoiceId: e.target.value })}
-                  placeholder="21m00Tcm4TlvDq8ikWAM"
+                  placeholder="EXAVITQu4vr4xnSDxMaL"
                 />
               </div>
               <div>

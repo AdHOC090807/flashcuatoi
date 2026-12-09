@@ -69,7 +69,7 @@ describe('Frontend TTS proxy, IndexedDB cache & fallback', () => {
     const cacheKey = buildTTSCacheKey(
       'たべる',
       'ja-JP',
-      '21m00Tcm4TlvDq8ikWAM',
+      'EXAVITQu4vr4xnSDxMaL',
       'eleven_multilingual_v2'
     );
     const cached = await db.ttsCache.get(cacheKey);
