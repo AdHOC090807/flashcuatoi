@@ -107,6 +107,25 @@ export function resolveSwipeDirection(
 }
 
 /**
+ * Zero-allocation scalar opacity for a single swipe badge direction (0 at 20px -> 1 at threshold).
+ */
+export function computeDirectionBadgeOpacity(
+  offsetX: number,
+  offsetY: number,
+  targetDirection: SwipeDirection,
+  threshold = DEFAULT_SWIPE_THRESHOLD_PX,
+  verticalEnabled = true,
+  fadeStartPx = BADGE_FADE_START_PX
+): number {
+  const direction = resolveSwipeDirection(offsetX, offsetY, verticalEnabled);
+  if (direction !== targetDirection) return 0;
+  const axisDistance =
+    direction === 'left' || direction === 'right' ? Math.abs(offsetX) : Math.abs(offsetY);
+  const denom = Math.max(1, threshold - fadeStartPx);
+  return clamp01((axisDistance - fadeStartPx) / denom);
+}
+
+/**
  * Compute proportional badge opacities (0 at 20px -> 1 at threshold) for the dominant axis.
  */
 export function computeBadgeOpacities(
@@ -116,22 +135,40 @@ export function computeBadgeOpacities(
   verticalEnabled = true,
   fadeStartPx = BADGE_FADE_START_PX
 ): Record<SwipeDirection, number> {
-  const result: Record<SwipeDirection, number> = {
-    left: 0,
-    right: 0,
-    up: 0,
-    down: 0,
+  return {
+    left: computeDirectionBadgeOpacity(
+      offsetX,
+      offsetY,
+      'left',
+      threshold,
+      verticalEnabled,
+      fadeStartPx
+    ),
+    right: computeDirectionBadgeOpacity(
+      offsetX,
+      offsetY,
+      'right',
+      threshold,
+      verticalEnabled,
+      fadeStartPx
+    ),
+    up: computeDirectionBadgeOpacity(
+      offsetX,
+      offsetY,
+      'up',
+      threshold,
+      verticalEnabled,
+      fadeStartPx
+    ),
+    down: computeDirectionBadgeOpacity(
+      offsetX,
+      offsetY,
+      'down',
+      threshold,
+      verticalEnabled,
+      fadeStartPx
+    ),
   };
-
-  const direction = resolveSwipeDirection(offsetX, offsetY, verticalEnabled);
-  if (!direction) return result;
-
-  const axisDistance =
-    direction === 'left' || direction === 'right' ? Math.abs(offsetX) : Math.abs(offsetY);
-  const denom = Math.max(1, threshold - fadeStartPx);
-  result[direction] = clamp01((axisDistance - fadeStartPx) / denom);
-
-  return result;
 }
 
 /**

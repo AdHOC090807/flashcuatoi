@@ -1,5 +1,9 @@
 import { db, DEFAULT_SETTINGS, getOrCreateSettings } from '@/db';
-import { calculateXPForReview, evaluateUnlockedBadges } from '@/features/gamification';
+import {
+  BADGE_DEFINITIONS,
+  calculateXPForReview,
+  evaluateUnlockedBadges,
+} from '@/features/gamification';
 import { calculateSM2, createInitialSRSFields } from '@/features/srs/sm2';
 import { createId, normalizeText, startOfDayMs } from '@/lib/utils';
 import type {
@@ -295,9 +299,12 @@ export async function recordCardReview(
     await db.reviewLogs.put(log);
 
     const settings = await getOrCreateSettings();
-    const allLogs = await db.reviewLogs.toArray();
-    const updatedBadges = evaluateUnlockedBadges(allLogs, settings.unlockedBadges, now);
-    newlyUnlockedBadges = updatedBadges.filter((b) => !settings.unlockedBadges.includes(b));
+    let updatedBadges = settings.unlockedBadges;
+    if ((settings.unlockedBadges?.length ?? 0) < BADGE_DEFINITIONS.length) {
+      const allLogs = await db.reviewLogs.toArray();
+      updatedBadges = evaluateUnlockedBadges(allLogs, settings.unlockedBadges, now);
+      newlyUnlockedBadges = updatedBadges.filter((b) => !settings.unlockedBadges.includes(b));
+    }
 
     await db.settings.update('default', {
       xp: (settings.xp || 0) + xpEarned,

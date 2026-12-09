@@ -99,7 +99,13 @@ export function TypingMode({
                 ? t('japanese.typingKanaOrRomaji')
                 : t('study.typingPrompt')}
             </span>
-            <TtsButton text={spokenTerm} lang={ttsLang} cardId={card.id} audioUrl={card.audioUrl} />
+            <TtsButton
+              text={spokenTerm}
+              lang={ttsLang}
+              cardId={card.id}
+              audioUrl={card.audioUrl}
+              settings={settings}
+            />
           </div>
 
           {expectMeaning ? (
@@ -115,6 +121,7 @@ export function TypingMode({
                 audioUrl={card.audioUrl}
                 size="lg"
                 label={t('study.listenPlay')}
+                settings={settings}
               />
             </div>
           ) : (

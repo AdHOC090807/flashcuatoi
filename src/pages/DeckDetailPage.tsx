@@ -49,7 +49,10 @@ export function DeckDetailPage() {
   const deck = useLiveQuery(() => db.decks.get(id), [id]);
   const allDecks = useLiveQuery(() => db.decks.toArray());
   const cards = useLiveQuery(() => db.cards.where('deckId').equals(id).toArray(), [id]);
-  const logs = useLiveQuery(() => db.reviewLogs.toArray());
+  const logs = useLiveQuery(
+    () => db.reviewLogs.where('reviewedAt').aboveOrEqual(startOfDayMs()).toArray(),
+    []
+  );
   const settings = useLiveQuery(() => db.settings.get('default'));
 
   const isJapanese = deck?.language === 'ja';
@@ -58,6 +61,7 @@ export function DeckDetailPage() {
 
   const [search, setSearch] = useState('');
   const [lessonFilter, setLessonFilter] = useState<string>('all');
+  const [visibleLimit, setVisibleLimit] = useState(60);
   const [lessonFrom, setLessonFrom] = useState<number>(1);
   const [lessonTo, setLessonTo] = useState<number>(1);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -386,7 +390,10 @@ export function DeckDetailPage() {
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setVisibleLimit(60);
+              }}
               placeholder={t('common.search')}
               className="pl-9"
             />
@@ -396,7 +403,10 @@ export function DeckDetailPage() {
             <select
               aria-label={t('japanese.lessonsTitle')}
               value={lessonFilter}
-              onChange={(e) => setLessonFilter(e.target.value)}
+              onChange={(e) => {
+                setLessonFilter(e.target.value);
+                setVisibleLimit(60);
+              }}
               className="h-10 rounded-lg border border-input bg-background px-3 text-sm"
             >
               <option value="all">{t('common.all')}</option>
@@ -440,7 +450,7 @@ export function DeckDetailPage() {
         </div>
       ) : (
         <div className="space-y-2.5">
-          {filteredCards.map((card) => (
+          {filteredCards.slice(0, visibleLimit).map((card) => (
             <div
               key={card.id}
               className="flex flex-col justify-between gap-3 rounded-xl border border-border bg-card p-4 transition hover:border-primary/40 sm:flex-row sm:items-center"
@@ -505,6 +515,7 @@ export function DeckDetailPage() {
                   cardId={card.id}
                   audioUrl={card.audioUrl}
                   size="icon"
+                  settings={settings}
                 />
                 <Button
                   variant="ghost"
@@ -529,6 +540,13 @@ export function DeckDetailPage() {
               </div>
             </div>
           ))}
+          {filteredCards.length > visibleLimit && (
+            <div className="flex justify-center pt-2">
+              <Button variant="outline" onClick={() => setVisibleLimit((v) => v + 60)}>
+                {t('common.showMore', { count: filteredCards.length - visibleLimit })}
+              </Button>
+            </div>
+          )}
         </div>
       )}
 

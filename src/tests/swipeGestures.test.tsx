@@ -487,4 +487,56 @@ describe('SwipeableCard + FlipCardMode + Undo integration', () => {
       expect(btn.className).not.toContain('border-rose-500');
     });
   });
+
+  it('immediately resets flip state on card transition without reverse 180-deg spin and defers background back faces', async () => {
+    const card1 = makeSampleCard({ id: 'flip-c1', term: 'first', meaning: 'một' });
+    const card2 = makeSampleCard({ id: 'flip-c2', term: 'second', meaning: 'hai' });
+
+    const { rerender, container } = render(
+      <FlipCardMode
+        card={card1}
+        activeCardKey="flip-c1#0"
+        upcomingCards={[card2]}
+        upcomingCardKeys={['flip-c2#0']}
+        canGoPrev={false}
+        canGoNext={true}
+        ttsAutoplay={false}
+        onPrev={vi.fn()}
+        onNext={vi.fn()}
+        onRate={vi.fn()}
+      />
+    );
+
+    // Flip card 1
+    fireEvent.click(screen.getByRole('button', { name: 'Show Answer' }));
+    const activeInnerBefore = container.querySelector(
+      '[data-testid="active-swipe-card"] .flip-card-inner'
+    );
+    expect(activeInnerBefore?.className).toContain('is-flipped');
+
+    // Background card 2 should not mount back-face meaning text while stacked behind
+    expect(screen.queryByText('hai')).not.toBeInTheDocument();
+
+    // Advance immediately to card 2: active inner must NEVER carry .is-flipped from card 1
+    rerender(
+      <FlipCardMode
+        card={card2}
+        activeCardKey="flip-c2#0"
+        upcomingCards={[]}
+        upcomingCardKeys={[]}
+        canGoPrev={true}
+        canGoNext={false}
+        ttsAutoplay={false}
+        onPrev={vi.fn()}
+        onNext={vi.fn()}
+        onRate={vi.fn()}
+      />
+    );
+
+    const activeInnerAfter = container.querySelector(
+      '[data-testid="active-swipe-card"] .flip-card-inner'
+    );
+    expect(activeInnerAfter?.className).not.toContain('is-flipped');
+    expect(screen.getByText('hai')).toBeInTheDocument();
+  });
 });

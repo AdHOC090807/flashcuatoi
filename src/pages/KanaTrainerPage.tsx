@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { CheckCircle2, RotateCw, Volume2, XCircle } from 'lucide-react';
@@ -37,6 +37,15 @@ export function KanaTrainerPage() {
   const [quizIndex, setQuizIndex] = useState(0);
   const [quizSelected, setQuizSelected] = useState<string | null>(null);
   const [quizScore, setQuizScore] = useState({ correct: 0, total: 0 });
+  const quizTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (quizTimerRef.current) {
+        clearTimeout(quizTimerRef.current);
+      }
+    };
+  }, []);
 
   const availableRows = useMemo(
     () => KANA_ROWS.filter((r) => activeGroups.includes(r.group)),
@@ -108,10 +117,12 @@ export function KanaTrainerPage() {
       total: s.total + 1,
     }));
     speakKana(currentQuizTarget);
-    setTimeout(() => {
+    if (quizTimerRef.current) clearTimeout(quizTimerRef.current);
+    quizTimerRef.current = setTimeout(() => {
+      quizTimerRef.current = null;
       setQuizSelected(null);
       setQuizIndex((idx) => (idx + 1) % deckItems.length);
-    }, 850);
+    }, 550);
   };
 
   return (

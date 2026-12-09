@@ -6,16 +6,9 @@ import { db } from '@/db';
 import { isTTSSupported, playTTS, resolveTTSProvider } from '@/features/tts';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
+import type { UserSettings } from '@/types';
 
-export function TtsButton({
-  text,
-  lang,
-  cardId,
-  audioUrl,
-  size = 'icon',
-  label,
-  className,
-}: {
+interface TtsButtonProps {
   text: string;
   lang?: string;
   cardId?: string;
@@ -23,9 +16,20 @@ export function TtsButton({
   size?: 'sm' | 'md' | 'lg' | 'icon';
   label?: string;
   className?: string;
-}) {
+  settings?: Partial<UserSettings>;
+}
+
+function TtsButtonInner({
+  text,
+  lang,
+  cardId,
+  audioUrl,
+  size = 'icon',
+  label,
+  className,
+  settings,
+}: TtsButtonProps) {
   const { t } = useTranslation();
-  const settings = useLiveQuery(() => db.settings.get('default'));
   const [status, setStatus] = useState<'idle' | 'loading' | 'playing' | 'error'>('idle');
 
   if (!isTTSSupported()) return null;
@@ -70,4 +74,16 @@ export function TtsButton({
       {label && <span>{label}</span>}
     </Button>
   );
+}
+
+function TtsButtonWithSettings(props: Omit<TtsButtonProps, 'settings'>) {
+  const settings = useLiveQuery(() => db.settings.get('default'));
+  return <TtsButtonInner {...props} settings={settings} />;
+}
+
+export function TtsButton({ settings, ...rest }: TtsButtonProps) {
+  if (settings !== undefined) {
+    return <TtsButtonInner {...rest} settings={settings} />;
+  }
+  return <TtsButtonWithSettings {...rest} />;
 }

@@ -41,7 +41,8 @@
     "due": "Cần ôn",
     "mastered": "Thành thạo",
     "skip": "Bỏ qua",
-    "done": "Hoàn tất"
+    "done": "Hoàn tất",
+    "showMore": "Hiển thị thêm {{count}} thẻ"
   },
   "dashboard": {
     "welcome": "Chào mừng trở lại!",

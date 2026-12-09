@@ -12,7 +12,7 @@ import { TtsButton } from '@/components/cards/TtsButton';
 import { JapaneseTerm } from '@/components/cards/JapaneseTerm';
 import { RatingBar } from '@/components/study/RatingBar';
 import { SwipeableCard, type SwipeCommand } from '@/components/study/SwipeableCard';
-import type { Card, ReviewRating, StudyDirection } from '@/types';
+import type { Card, ReviewRating, StudyDirection, UserSettings } from '@/types';
 
 interface FlipCardModeProps {
   card: Card;
@@ -43,6 +43,7 @@ function CardFaceContent({
   direction,
   ttsLang,
   spokenTerm,
+  settings,
   t,
 }: {
   card: Card;
@@ -52,6 +53,7 @@ function CardFaceContent({
   direction: StudyDirection;
   ttsLang: string;
   spokenTerm: string;
+  settings?: UserSettings;
   t: (key: string, opts?: Record<string, unknown>) => string;
 }) {
   if (face === 'front') {
@@ -70,6 +72,7 @@ function CardFaceContent({
             audioUrl={card.audioUrl}
             size="lg"
             label={t('study.listenPlay')}
+            settings={settings}
           />
         </div>
       ) : isJapanese ? (
@@ -104,7 +107,13 @@ function CardFaceContent({
               <Badge variant="outline">{t('japanese.lessonBadge', { num: card.lesson })}</Badge>
             )}
           </div>
-          <TtsButton text={spokenTerm} lang={ttsLang} cardId={card.id} audioUrl={card.audioUrl} />
+          <TtsButton
+            text={spokenTerm}
+            lang={ttsLang}
+            cardId={card.id}
+            audioUrl={card.audioUrl}
+            settings={settings}
+          />
         </div>
 
         <div className="my-2 flex flex-col items-center justify-center px-1 text-center">
@@ -137,6 +146,7 @@ function CardFaceContent({
           lang={ttsLang}
           cardId={card.example ? undefined : card.id}
           audioUrl={card.example ? undefined : card.audioUrl}
+          settings={settings}
         />
       </div>
 
@@ -225,10 +235,10 @@ export function FlipCardMode({
   const containerRef = useRef<HTMLDivElement>(null);
   const commandSeqRef = useRef(0);
   const hadInteractionRef = useRef(false);
+  const hadKeyboardNavRef = useRef(false);
   const lastSpokenCardKeyRef = useRef<string | null>(null);
-  const flippedRef = useRef(false);
 
-  const [flipped, setFlipped] = useState(false);
+  const [flippedCardKey, setFlippedCardKey] = useState<string | null>(null);
   const [isAnimating, setIsAnimating] = useState(false);
   const [swipeCommand, setSwipeCommand] = useState<SwipeCommand | null>(null);
   const [lockedNotice, setLockedNotice] = useState(false);
@@ -239,21 +249,22 @@ export function FlipCardMode({
   const verticalEnabled = settings?.swipeVerticalEnabled ?? true;
   const hapticsEnabled = settings?.hapticsEnabled ?? true;
 
-  const canRateNow = flipped || (swipeEnabled && allowSwipeBeforeFlip);
   const resolvedActiveKey = activeCardKey || card.id;
+  // Derive flipped strictly per active card key so advancing never spins the incoming card backward 180deg
+  const flipped = flippedCardKey === resolvedActiveKey;
+  const canRateNow = flipped || (swipeEnabled && allowSwipeBeforeFlip);
 
   const ttsLang = isJapanese ? 'ja-JP' : settings?.ttsLang || 'en-US';
   const spokenTerm = isJapanese ? getDisplayKana(card) : card.term;
 
   useEffect(() => {
-    flippedRef.current = false;
-    setFlipped(false);
     setLockedNotice(false);
     setIsAnimating(false);
     setSwipeCommand(null);
     lastSpokenCardKeyRef.current = null;
 
-    if (hadInteractionRef.current && containerRef.current) {
+    if (hadKeyboardNavRef.current && containerRef.current) {
+      hadKeyboardNavRef.current = false;
       const container = containerRef.current;
       requestAnimationFrame(() => {
         const activeGroup = container.querySelector<HTMLElement>(
@@ -298,9 +309,8 @@ export function FlipCardMode({
   const toggleFlip = useCallback(() => {
     hadInteractionRef.current = true;
     setLockedNotice(false);
-    const nextFlipped = !flippedRef.current;
-    flippedRef.current = nextFlipped;
-    setFlipped(nextFlipped);
+    const nextFlipped = flippedCardKey !== resolvedActiveKey;
+    setFlippedCardKey(nextFlipped ? resolvedActiveKey : null);
 
     if (nextFlipped && (ttsAutoplay || direction === 'listen_to_term')) {
       void playTTS(spokenTerm, {
@@ -315,7 +325,17 @@ export function FlipCardMode({
         elevenLabsModel: settings?.elevenLabsModel,
       });
     }
-  }, [card.audioUrl, card.id, direction, settings, spokenTerm, ttsAutoplay, ttsLang]);
+  }, [
+    card.audioUrl,
+    card.id,
+    direction,
+    flippedCardKey,
+    resolvedActiveKey,
+    settings,
+    spokenTerm,
+    ttsAutoplay,
+    ttsLang,
+  ]);
 
   const triggerAnimatedSwipe = useCallback(
     (swipeDir: SwipeDirection) => {
@@ -364,35 +384,44 @@ export function FlipCardMode({
       ) {
         e.preventDefault();
         hadInteractionRef.current = true;
+        hadKeyboardNavRef.current = true;
         onUndo();
       } else if (swipeEnabled) {
         if (e.key === 'ArrowLeft') {
           e.preventDefault();
+          hadKeyboardNavRef.current = true;
           triggerAnimatedSwipe('left');
         } else if (e.key === 'ArrowRight') {
           e.preventDefault();
+          hadKeyboardNavRef.current = true;
           triggerAnimatedSwipe('right');
         } else if (e.key === 'ArrowUp' && verticalEnabled) {
           e.preventDefault();
+          hadKeyboardNavRef.current = true;
           triggerAnimatedSwipe('up');
         } else if (e.key === 'ArrowDown' && verticalEnabled) {
           e.preventDefault();
+          hadKeyboardNavRef.current = true;
           triggerAnimatedSwipe('down');
         } else if (canRateNow && ['1', '2', '3', '4'].includes(e.key)) {
           e.preventDefault();
           hadInteractionRef.current = true;
+          hadKeyboardNavRef.current = true;
           onRate(Number(e.key) as ReviewRating);
         }
       } else {
         if (e.key === 'ArrowLeft' && canGoPrev) {
           e.preventDefault();
+          hadKeyboardNavRef.current = true;
           onPrev();
         } else if (e.key === 'ArrowRight' && canGoNext) {
           e.preventDefault();
+          hadKeyboardNavRef.current = true;
           onNext();
         } else if (flipped && ['1', '2', '3', '4'].includes(e.key)) {
           e.preventDefault();
           hadInteractionRef.current = true;
+          hadKeyboardNavRef.current = true;
           onRate(Number(e.key) as ReviewRating);
         }
       }
@@ -484,20 +513,24 @@ export function FlipCardMode({
                     direction={direction}
                     ttsLang={ttsLang}
                     spokenTerm={entrySpoken}
+                    settings={settings}
                     t={t}
                   />
                 }
                 backContent={
-                  <CardFaceContent
-                    card={entry.card}
-                    face="back"
-                    isJapanese={isJapanese}
-                    showKanji={showKanji}
-                    direction={direction}
-                    ttsLang={ttsLang}
-                    spokenTerm={entrySpoken}
-                    t={t}
-                  />
+                  entry.depth === 0 ? (
+                    <CardFaceContent
+                      card={entry.card}
+                      face="back"
+                      isJapanese={isJapanese}
+                      showKanji={showKanji}
+                      direction={direction}
+                      ttsLang={ttsLang}
+                      spokenTerm={entrySpoken}
+                      settings={settings}
+                      t={t}
+                    />
+                  ) : null
                 }
               />
             );

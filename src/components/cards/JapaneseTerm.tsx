@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { getDisplayKana, segmentKanjiFurigana } from '@/features/japanese';
 import { cn } from '@/lib/utils';
 import type { Card } from '@/types';
@@ -8,7 +9,11 @@ interface JapaneseTermProps {
   className?: string;
 }
 
-export function JapaneseTerm({ card, showKanji = true, className }: JapaneseTermProps) {
+export const JapaneseTerm = memo(function JapaneseTerm({
+  card,
+  showKanji = true,
+  className,
+}: JapaneseTermProps) {
   const kana = getDisplayKana(card);
 
   if (showKanji && card.kanji?.trim()) {
@@ -38,4 +43,4 @@ export function JapaneseTerm({ card, showKanji = true, className }: JapaneseTerm
       {kana}
     </span>
   );
-}
+});

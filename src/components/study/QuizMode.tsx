@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { CheckCircle2, XCircle } from 'lucide-react';
@@ -35,6 +35,15 @@ export function QuizMode({
   const { t } = useTranslation();
   const settings = useLiveQuery(() => db.settings.get('default'));
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (advanceTimerRef.current) {
+        clearTimeout(advanceTimerRef.current);
+      }
+    };
+  }, []);
 
   const ttsLang = isJapanese ? 'ja-JP' : settings?.ttsLang || 'en-US';
   const spokenTerm = isJapanese ? getDisplayKana(card) : card.term;
@@ -116,9 +125,11 @@ export function QuizMode({
   const choose = (opt: { id: string; isCorrect: boolean }) => {
     if (selectedId) return;
     setSelectedId(opt.id);
-    setTimeout(() => {
+    if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
+    advanceTimerRef.current = setTimeout(() => {
+      advanceTimerRef.current = null;
       onAnswered(opt.isCorrect ? 3 : 1, opt.isCorrect);
-    }, 850);
+    }, 520);
   };
 
   useEffect(() => {
@@ -143,7 +154,13 @@ export function QuizMode({
             <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               {pickJapaneseOption ? t('japanese.chooseKana') : t('study.quizPrompt')}
             </span>
-            <TtsButton text={spokenTerm} lang={ttsLang} cardId={card.id} audioUrl={card.audioUrl} />
+            <TtsButton
+              text={spokenTerm}
+              lang={ttsLang}
+              cardId={card.id}
+              audioUrl={card.audioUrl}
+              settings={settings}
+            />
           </div>
 
           {direction === 'meaning_to_term' && isJapanese ? (
@@ -157,6 +174,7 @@ export function QuizMode({
                 audioUrl={card.audioUrl}
                 size="lg"
                 label={t('study.listenPlay')}
+                settings={settings}
               />
             </div>
           ) : isJapanese ? (

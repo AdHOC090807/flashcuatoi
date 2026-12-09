@@ -16,7 +16,8 @@ import {
 } from 'lucide-react';
 import { db } from '@/db';
 import { recordCardReview, undoCardReview, updateSettings } from '@/db/actions';
-import { buildStudyQueue } from '@/features/srs/sm2';
+import { calculateXPForReview } from '@/features/gamification';
+import { buildStudyQueue, calculateSM2 } from '@/features/srs/sm2';
 import { RATING_TO_DIRECTION, type SwipeDirection } from '@/features/study/swipeDecision';
 import { startOfDayMs, cn } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
@@ -44,8 +45,13 @@ interface SessionUndoEntry {
     xp: number;
     badges: string[];
   };
-  reviewLogId: string;
+  reviewLogId?: string;
   xpEarned: number;
+  persistPromise?: Promise<{
+    reviewLogId: string;
+    xpEarned: number;
+    newlyUnlockedBadges: string[];
+  }>;
   lastSwipeDirection: SwipeDirection;
 }
 
@@ -95,6 +101,27 @@ export function StudyPage() {
   const [queueNonce, setQueueNonce] = useState(0);
   const undoBusyRef = useRef(false);
   const cardShownAtRef = useRef<number>(Date.now());
+  const persistChainRef = useRef<Promise<unknown>>(Promise.resolve());
+  const distractorPoolRef = useRef<{ deckId: string; count: number; cards: Card[] }>({
+    deckId: '',
+    count: -1,
+    cards: [],
+  });
+
+  if (
+    rawCards &&
+    (distractorPoolRef.current.deckId !== deckId ||
+      distractorPoolRef.current.count !== rawCards.length)
+  ) {
+    distractorPoolRef.current = {
+      deckId,
+      count: rawCards.length,
+      cards: rawCards,
+    };
+  }
+  const stableRawCards = distractorPoolRef.current.cards.length
+    ? distractorPoolRef.current.cards
+    : rawCards;
 
   const deckCards = useMemo(() => {
     if (!rawCards) return undefined;
@@ -206,11 +233,21 @@ export function StudyPage() {
 
     try {
       const entry = undoStack[undoStack.length - 1];
-      await undoCardReview({
-        previousCard: entry.previousCard,
-        reviewLogId: entry.reviewLogId,
-        xpEarned: entry.xpEarned,
-      });
+      let reviewLogId = entry.reviewLogId;
+      let xpEarned = entry.xpEarned;
+      if (!reviewLogId && entry.persistPromise) {
+        const persisted = await entry.persistPromise;
+        reviewLogId = persisted.reviewLogId;
+        xpEarned = persisted.xpEarned;
+      }
+
+      if (reviewLogId) {
+        await undoCardReview({
+          previousCard: entry.previousCard,
+          reviewLogId,
+          xpEarned,
+        });
+      }
 
       setUndoStack((prev) => prev.slice(0, -1));
       setSessionQueue(entry.previousQueue);
@@ -227,7 +264,7 @@ export function StudyPage() {
     }
   };
 
-  const handleRateOrAnswer = async (
+  const handleRateOrAnswer = (
     rating: ReviewRating,
     isCorrect?: boolean,
     swipeDir?: SwipeDirection
@@ -236,11 +273,33 @@ export function StudyPage() {
     const card = sessionQueue[currentIndex];
     if (!card) return;
 
+    const now = Date.now();
     const prevStatsSnapshot = { ...sessionStats, badges: [...sessionStats.badges] };
     const prevQueueSnapshot = [...sessionQueue];
-    const elapsedMs = Date.now() - cardShownAtRef.current;
-    const result = await recordCardReview(card, rating, mode, elapsedMs);
+    const elapsedMs = now - cardShownAtRef.current;
     const correct = isCorrect !== undefined ? isCorrect : rating >= 2;
+    const xpEarned = calculateXPForReview(rating, mode);
+    const srsResult = calculateSM2(card, rating, now);
+    const optimisticUpdatedCard: Card = {
+      ...card,
+      ...srsResult,
+      updatedAt: now,
+    };
+
+    const sessionNonce = queueNonce;
+    const persistPromise = persistChainRef.current.then(async () => {
+      const persisted = await recordCardReview(card, rating, mode, elapsedMs);
+      if (persisted.newlyUnlockedBadges.length > 0) {
+        setSessionStats((prev) => ({
+          ...prev,
+          badges: Array.from(new Set([...prev.badges, ...persisted.newlyUnlockedBadges])),
+        }));
+      }
+      return persisted;
+    });
+    persistChainRef.current = persistPromise.catch(() => {
+      // Keep persistence queue alive on transient storage failures
+    });
 
     if (mode === 'flip') {
       const entry: SessionUndoEntry = {
@@ -248,8 +307,12 @@ export function StudyPage() {
         previousIndex: currentIndex,
         previousQueue: prevQueueSnapshot,
         previousStats: prevStatsSnapshot,
-        reviewLogId: result.reviewLogId,
-        xpEarned: result.xpEarned,
+        xpEarned,
+        persistPromise: persistPromise.then((res) => ({
+          reviewLogId: res.reviewLogId,
+          xpEarned: res.xpEarned,
+          newlyUnlockedBadges: res.newlyUnlockedBadges,
+        })),
         lastSwipeDirection: swipeDir ?? RATING_TO_DIRECTION[rating],
       };
       setUndoStack((prev) => [...prev.slice(-(MAX_UNDO_HISTORY - 1)), entry]);
@@ -259,13 +322,13 @@ export function StudyPage() {
     setSessionStats((prev) => ({
       reviewed: prev.reviewed + 1,
       correct: prev.correct + (correct ? 1 : 0),
-      xp: prev.xp + result.xpEarned,
-      badges: Array.from(new Set([...prev.badges, ...result.newlyUnlockedBadges])),
+      xp: prev.xp + xpEarned,
+      badges: sessionNonce === queueNonce ? prev.badges : [],
     }));
 
     let nextQueue = sessionQueue;
     if (mode === 'flip' && rating === 1 && sessionQueue.length < 40) {
-      nextQueue = [...sessionQueue, result.updatedCard];
+      nextQueue = [...sessionQueue, optimisticUpdatedCard];
       setSessionQueue(nextQueue);
     }
 
@@ -282,7 +345,7 @@ export function StudyPage() {
       setCompleted(true);
     } else {
       setCurrentIndex(nextIndex);
-      cardShownAtRef.current = Date.now();
+      cardShownAtRef.current = now;
     }
   };
 
@@ -519,8 +582,8 @@ export function StudyPage() {
           </div>
           <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
             <div
-              className="h-full bg-primary transition-all duration-300"
-              style={{ width: `${progressPct}%` }}
+              className="h-full origin-left bg-primary transition-transform duration-200 ease-out"
+              style={{ transform: `scaleX(${progressPct / 100})` }}
             />
           </div>
         </div>
@@ -608,19 +671,19 @@ export function StudyPage() {
             cardShownAtRef.current = Date.now();
             setCurrentIndex((i) => Math.min(sessionQueue.length - 1, i + 1));
           }}
-          onRate={(r, dir) => void handleRateOrAnswer(r, undefined, dir)}
+          onRate={(r, dir) => handleRateOrAnswer(r, undefined, dir)}
           onUndo={() => void handleUndo()}
         />
       ) : mode === 'quiz' && currentCard ? (
         <QuizMode
           key={`quiz-${currentCard.id}-${currentIndex}`}
           card={currentCard}
-          deckCards={rawCards ?? deckCards}
+          deckCards={stableRawCards ?? deckCards}
           isJapanese={isJapanese}
           showKanji={showKanji}
           direction={direction}
           ttsAutoplay={ttsAutoplay}
-          onAnswered={(r, ok) => void handleRateOrAnswer(r, ok)}
+          onAnswered={(r, ok) => handleRateOrAnswer(r, ok)}
         />
       ) : mode === 'typing' && currentCard ? (
         <TypingMode
@@ -630,23 +693,23 @@ export function StudyPage() {
           showKanji={showKanji}
           direction={direction}
           ttsAutoplay={ttsAutoplay}
-          onAnswered={(r, ok) => void handleRateOrAnswer(r, ok)}
+          onAnswered={(r, ok) => handleRateOrAnswer(r, ok)}
         />
       ) : mode === 'listen' && currentCard ? (
         <ListeningMode
           key={`listen-${currentCard.id}-${currentIndex}`}
           card={currentCard}
-          deckCards={rawCards ?? deckCards}
+          deckCards={stableRawCards ?? deckCards}
           isJapanese={isJapanese}
           showKanji={showKanji}
-          onAnswered={(r, ok) => void handleRateOrAnswer(r, ok)}
+          onAnswered={(r, ok) => handleRateOrAnswer(r, ok)}
         />
       ) : mode === 'conjugation' && currentCard ? (
         <ConjugationDrillMode
           key={`conj-${currentCard.id}-${currentIndex}`}
           card={currentCard}
           showKanji={showKanji}
-          onAnswered={(r, ok) => void handleRateOrAnswer(r, ok)}
+          onAnswered={(r, ok) => handleRateOrAnswer(r, ok)}
         />
       ) : null}
     </div>

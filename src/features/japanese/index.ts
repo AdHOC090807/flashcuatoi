@@ -205,6 +205,9 @@ function kataToHiraPreserveLength(input: string): string {
   return out;
 }
 
+const FURIGANA_CACHE = new Map<string, FuriganaSegment[]>();
+const FURIGANA_CACHE_MAX = 2500;
+
 /**
  * Align a kanji compound (e.g. "食べます", "忘れ物", "お土産") with its kana reading
  * ("たべます", "わすれもの", "おみやげ") so furigana appears strictly above kanji blocks
@@ -218,6 +221,20 @@ export function segmentKanjiFurigana(kanji: string, kana: string): FuriganaSegme
     return [{ text: cleanKana || cleanKanji }];
   }
 
+  const cacheKey = `${cleanKanji}\0${cleanKana}`;
+  const cached = FURIGANA_CACHE.get(cacheKey);
+  if (cached) {
+    return cached;
+  }
+
+  const commit = (segments: FuriganaSegment[]): FuriganaSegment[] => {
+    if (FURIGANA_CACHE.size >= FURIGANA_CACHE_MAX) {
+      FURIGANA_CACHE.clear();
+    }
+    FURIGANA_CACHE.set(cacheKey, segments);
+    return segments;
+  };
+
   const tokens: Array<{ isKanji: boolean; text: string }> = [];
   const tokenRegex = /([\u4E00-\u9FAF\u3400-\u4DBF々]+)|([^\u4E00-\u9FAF\u3400-\u4DBF々]+)/g;
   let match: RegExpExecArray | null;
@@ -230,17 +247,17 @@ export function segmentKanjiFurigana(kanji: string, kana: string): FuriganaSegme
   }
 
   if (tokens.length === 0) {
-    return [{ text: cleanKanji, furigana: cleanKana }];
+    return commit([{ text: cleanKanji, furigana: cleanKana }]);
   }
 
   const hasKanjiToken = tokens.some((t) => t.isKanji);
   if (!hasKanjiToken) {
-    return [{ text: cleanKanji }];
+    return commit([{ text: cleanKanji }]);
   }
 
   const hasKanaAnchor = tokens.some((t) => !t.isKanji);
   if (!hasKanaAnchor) {
-    return [{ text: cleanKanji, furigana: cleanKana }];
+    return commit([{ text: cleanKanji, furigana: cleanKana }]);
   }
 
   const normKana = kataToHiraPreserveLength(cleanKana);
@@ -283,7 +300,7 @@ export function segmentKanjiFurigana(kanji: string, kana: string): FuriganaSegme
     return null;
   }
 
-  return backtrack(0, 0) ?? [{ text: cleanKanji, furigana: cleanKana }];
+  return commit(backtrack(0, 0) ?? [{ text: cleanKanji, furigana: cleanKana }]);
 }
 
 /**

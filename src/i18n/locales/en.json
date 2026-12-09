@@ -41,7 +41,8 @@
     "due": "Due",
     "mastered": "Mastered",
     "skip": "Skip",
-    "done": "Done"
+    "done": "Done",
+    "showMore": "Show {{count}} more"
   },
   "dashboard": {
     "welcome": "Welcome back!",

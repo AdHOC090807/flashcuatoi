@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import {
   DEFAULT_DRAG_SLOP_PX,
   DIRECTION_TO_RATING,
-  computeBadgeOpacities,
+  computeDirectionBadgeOpacity,
   computeDragRotation,
   computeFlyOutVector,
   computeVelocityPxPerSec,
@@ -134,25 +134,23 @@ export function SwipeableCard({
     return computeDragRotation(latestX) + extra;
   });
 
-  const leftBadgeOpacity = useTransform(
-    [x, y],
-    (values: number[]) =>
-      computeBadgeOpacities(values[0] ?? 0, values[1] ?? 0, threshold, verticalEnabled).left
+  const leftBadgeOpacity = useTransform([x, y], (values: number[]) =>
+    computeDirectionBadgeOpacity(values[0] ?? 0, values[1] ?? 0, 'left', threshold, verticalEnabled)
   );
-  const rightBadgeOpacity = useTransform(
-    [x, y],
-    (values: number[]) =>
-      computeBadgeOpacities(values[0] ?? 0, values[1] ?? 0, threshold, verticalEnabled).right
+  const rightBadgeOpacity = useTransform([x, y], (values: number[]) =>
+    computeDirectionBadgeOpacity(
+      values[0] ?? 0,
+      values[1] ?? 0,
+      'right',
+      threshold,
+      verticalEnabled
+    )
   );
-  const upBadgeOpacity = useTransform(
-    [x, y],
-    (values: number[]) =>
-      computeBadgeOpacities(values[0] ?? 0, values[1] ?? 0, threshold, verticalEnabled).up
+  const upBadgeOpacity = useTransform([x, y], (values: number[]) =>
+    computeDirectionBadgeOpacity(values[0] ?? 0, values[1] ?? 0, 'up', threshold, verticalEnabled)
   );
-  const downBadgeOpacity = useTransform(
-    [x, y],
-    (values: number[]) =>
-      computeBadgeOpacities(values[0] ?? 0, values[1] ?? 0, threshold, verticalEnabled).down
+  const downBadgeOpacity = useTransform([x, y], (values: number[]) =>
+    computeDirectionBadgeOpacity(values[0] ?? 0, values[1] ?? 0, 'down', threshold, verticalEnabled)
   );
 
   // Gesture tracking refs (never cause renders)
@@ -193,9 +191,9 @@ export function SwipeableCard({
       dragOpacity.set(1);
       return;
     }
-    void animate(x, 0, { type: 'spring', stiffness: 300, damping: 25 });
-    void animate(y, 0, { type: 'spring', stiffness: 300, damping: 25 });
-    void animate(dragScale, 1, { type: 'spring', stiffness: 320, damping: 24 });
+    void animate(x, 0, { duration: 0.2, ease: [0.22, 1, 0.36, 1] });
+    void animate(y, 0, { duration: 0.2, ease: [0.22, 1, 0.36, 1] });
+    void animate(dragScale, 1, { duration: 0.16, ease: 'easeOut' });
     dragOpacity.set(1);
   }, [dragOpacity, dragScale, exitRotateOffset, prefersReducedMotion, x, y]);
 
@@ -212,15 +210,15 @@ export function SwipeableCard({
       try {
         if (prefersReducedMotion) {
           await Promise.race([
-            animate(dragOpacity, 0, { duration: 0.12 }).finished,
-            new Promise<void>((resolve) => setTimeout(resolve, 180)),
+            animate(dragOpacity, 0, { duration: 0.1 }).finished,
+            new Promise<void>((resolve) => setTimeout(resolve, 140)),
           ]);
           onCommitRating(rating, direction);
           return;
         }
 
         const { targetX, targetY, extraRotateDeg } = getFlyOutTarget(direction, x.get(), y.get());
-        const duration = 0.26;
+        const duration = 0.18;
         const ease = [0.22, 1, 0.36, 1] as const;
 
         if (Math.abs(x.get()) < 10 && Math.abs(y.get()) < 10) {
@@ -232,9 +230,9 @@ export function SwipeableCard({
             animate(x, targetX, { duration, ease }).finished,
             animate(y, targetY, { duration, ease }).finished,
             animate(exitRotateOffset, extraRotateDeg, { duration, ease }).finished,
-            animate(dragOpacity, 0, { duration: 0.24, ease: 'easeIn' }).finished,
+            animate(dragOpacity, 0, { duration: 0.16, ease: 'easeIn' }).finished,
           ]),
-          new Promise<void>((resolve) => setTimeout(resolve, 340)),
+          new Promise<void>((resolve) => setTimeout(resolve, 240)),
         ]);
 
         onCommitRating(rating, direction);
@@ -286,10 +284,10 @@ export function SwipeableCard({
       dragOpacity.set(0.15);
       exitRotateOffset.set(from.extraRotateDeg);
 
-      void animate(x, 0, { type: 'spring', stiffness: 300, damping: 26 });
-      void animate(y, 0, { type: 'spring', stiffness: 300, damping: 26 });
-      void animate(exitRotateOffset, 0, { type: 'spring', stiffness: 300, damping: 26 });
-      void animate(dragOpacity, 1, { duration: 0.2 });
+      void animate(x, 0, { duration: 0.2, ease: [0.22, 1, 0.36, 1] });
+      void animate(y, 0, { duration: 0.2, ease: [0.22, 1, 0.36, 1] });
+      void animate(exitRotateOffset, 0, { duration: 0.2, ease: [0.22, 1, 0.36, 1] });
+      void animate(dragOpacity, 1, { duration: 0.16 });
     } else if (enteringFromDirection && prefersReducedMotion) {
       x.set(0);
       y.set(0);
@@ -339,16 +337,17 @@ export function SwipeableCard({
     return () => window.removeEventListener('blur', handleBlur);
   }, [isTopCard, springBack]);
 
-  // Detect genuinely overflowing card faces so normal cards keep overflow-hidden (prevents iPad Safari scroll-chaining)
+  // Detect genuinely overflowing card faces in rAF without synchronous forced reflow mid-transition
   useEffect(() => {
     if (!isTopCard) return;
     const measure = () => {
       const f = frontFaceRef.current;
       const b = backFaceRef.current;
-      setFrontOverflowing(Boolean(f && f.scrollHeight > f.clientHeight + 4));
-      setBackOverflowing(Boolean(b && b.scrollHeight > b.clientHeight + 4));
+      const nextFront = Boolean(f && f.scrollHeight > f.clientHeight + 4);
+      const nextBack = Boolean(b && b.scrollHeight > b.clientHeight + 4);
+      setFrontOverflowing((prev) => (prev === nextFront ? prev : nextFront));
+      setBackOverflowing((prev) => (prev === nextBack ? prev : nextBack));
     };
-    measure();
     const raf = requestAnimationFrame(measure);
     window.addEventListener('resize', measure);
     return () => {
@@ -552,11 +551,12 @@ export function SwipeableCard({
       initial={false}
       animate={stackPose}
       transition={
-        prefersReducedMotion ? { duration: 0.1 } : { type: 'spring', stiffness: 320, damping: 26 }
+        prefersReducedMotion ? { duration: 0.08 } : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }
       }
       style={{
         zIndex: 30 - stackDepth * 10,
         touchAction: isTopCard && swipeEnabled ? 'none' : 'auto',
+        willChange: prefersReducedMotion ? undefined : 'transform, opacity',
       }}
       aria-hidden={!isTopCard}
       className={cn('absolute inset-0', isTopCard ? 'pointer-events-auto' : 'pointer-events-none')}
@@ -627,16 +627,16 @@ export function SwipeableCard({
           </div>
         </div>
 
-        {/* Swipe Feedback Overlays (Opacity driven by motion values -> zero re-renders during drag) */}
+        {/* Swipe Feedback Overlays (Opacity driven by motion values -> zero re-renders or GPU blur during drag) */}
         {isTopCard && swipeEnabled && overlayVisible && (
           <>
             {/* RIGHT = Good (Green) */}
             <motion.div
               aria-hidden="true"
               style={{ opacity: rightBadgeOpacity }}
-              className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-emerald-500 shadow-[0_0_24px_rgba(16,185,129,0.28)]"
+              className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-emerald-500 bg-emerald-500/5"
             >
-              <div className="absolute left-5 top-5 -rotate-12 rounded-lg border-2 border-emerald-500 bg-emerald-500/15 px-3 py-1 text-sm font-extrabold uppercase tracking-wider text-emerald-600 backdrop-blur-sm dark:text-emerald-300">
+              <div className="absolute left-5 top-5 -rotate-12 rounded-lg border-2 border-emerald-500 bg-card/95 px-3 py-1 text-sm font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">
                 {t('study.swipeBadges.3')}
               </div>
             </motion.div>
@@ -645,9 +645,9 @@ export function SwipeableCard({
             <motion.div
               aria-hidden="true"
               style={{ opacity: leftBadgeOpacity }}
-              className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-rose-500 shadow-[0_0_24px_rgba(244,63,94,0.28)]"
+              className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-rose-500 bg-rose-500/5"
             >
-              <div className="absolute right-5 top-5 rotate-12 rounded-lg border-2 border-rose-500 bg-rose-500/15 px-3 py-1 text-sm font-extrabold uppercase tracking-wider text-rose-600 backdrop-blur-sm dark:text-rose-300">
+              <div className="absolute right-5 top-5 rotate-12 rounded-lg border-2 border-rose-500 bg-card/95 px-3 py-1 text-sm font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-300">
                 {t('study.swipeBadges.1')}
               </div>
             </motion.div>
@@ -657,9 +657,9 @@ export function SwipeableCard({
               <motion.div
                 aria-hidden="true"
                 style={{ opacity: upBadgeOpacity }}
-                className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-sky-500 shadow-[0_0_24px_rgba(14,165,233,0.28)]"
+                className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-sky-500 bg-sky-500/5"
               >
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-lg border-2 border-sky-500 bg-sky-500/15 px-3.5 py-1 text-sm font-extrabold uppercase tracking-wider text-sky-600 backdrop-blur-sm dark:text-sky-300">
+                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-lg border-2 border-sky-500 bg-card/95 px-3.5 py-1 text-sm font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-300">
                   {t('study.swipeBadges.4')}
                 </div>
               </motion.div>
@@ -670,9 +670,9 @@ export function SwipeableCard({
               <motion.div
                 aria-hidden="true"
                 style={{ opacity: downBadgeOpacity }}
-                className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-orange-500 shadow-[0_0_24px_rgba(249,115,22,0.28)]"
+                className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-orange-500 bg-orange-500/5"
               >
-                <div className="absolute left-1/2 top-5 -translate-x-1/2 rounded-lg border-2 border-orange-500 bg-orange-500/15 px-3.5 py-1 text-sm font-extrabold uppercase tracking-wider text-orange-600 backdrop-blur-sm dark:text-orange-300">
+                <div className="absolute left-1/2 top-5 -translate-x-1/2 rounded-lg border-2 border-orange-500 bg-card/95 px-3.5 py-1 text-sm font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-300">
                   {t('study.swipeBadges.2')}
                 </div>
               </motion.div>

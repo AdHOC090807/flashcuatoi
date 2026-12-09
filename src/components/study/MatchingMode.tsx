@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Timer } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
@@ -19,6 +19,25 @@ interface MatchingModeProps {
   showKanji?: boolean;
   onPairMatched: (card: Card, rating: ReviewRating) => void;
   onComplete: (accuracyPct: number) => void;
+}
+
+function MatchTimerBadge() {
+  const { t } = useTranslation();
+  const [elapsedSec, setElapsedSec] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setElapsedSec((s) => s + 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <Badge variant="secondary" className="gap-1">
+      <Timer className="h-3.5 w-3.5" />
+      {t('study.matchTime', { seconds: elapsedSec })}
+    </Badge>
+  );
 }
 
 export function MatchingMode({
@@ -51,13 +70,14 @@ export function MatchingMode({
   const [matchedIds, setMatchedIds] = useState<Set<string>>(new Set());
   const [wrongPair, setWrongPair] = useState<[string, string] | null>(null);
   const [attempts, setAttempts] = useState(0);
-  const [elapsedSec, setElapsedSec] = useState(0);
+  const completeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wrongTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setElapsedSec((s) => s + 1);
-    }, 1000);
-    return () => clearInterval(timer);
+    return () => {
+      if (completeTimerRef.current) clearTimeout(completeTimerRef.current);
+      if (wrongTimerRef.current) clearTimeout(wrongTimerRef.current);
+    };
   }, []);
 
   const handleTileClick = (tile: MatchTile) => {
@@ -91,12 +111,14 @@ export function MatchingMode({
       if (nextMatched.size === roundCards.length) {
         const finalAttempts = attempts + 1;
         const acc = Math.round((roundCards.length / Math.max(1, finalAttempts)) * 100);
-        setTimeout(() => onComplete(acc), 500);
+        if (completeTimerRef.current) clearTimeout(completeTimerRef.current);
+        completeTimerRef.current = setTimeout(() => onComplete(acc), 320);
       }
     } else {
       setWrongPair([selected.uid, tile.uid]);
       setSelected(null);
-      setTimeout(() => setWrongPair(null), 500);
+      if (wrongTimerRef.current) clearTimeout(wrongTimerRef.current);
+      wrongTimerRef.current = setTimeout(() => setWrongPair(null), 380);
     }
   };
 
@@ -105,10 +127,7 @@ export function MatchingMode({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-medium text-muted-foreground">{t('study.matchTitle')}</p>
         <div className="flex items-center gap-2">
-          <Badge variant="secondary" className="gap-1">
-            <Timer className="h-3.5 w-3.5" />
-            {t('study.matchTime', { seconds: elapsedSec })}
-          </Badge>
+          <MatchTimerBadge />
           <Badge variant="outline">
             {t('study.matchPairsLeft', { count: roundCards.length - matchedIds.size })}
           </Badge>

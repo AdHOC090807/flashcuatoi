@@ -24,7 +24,10 @@ export function DecksPage() {
 
   const decks = useLiveQuery(() => db.decks.toArray());
   const cards = useLiveQuery(() => db.cards.toArray());
-  const logs = useLiveQuery(() => db.reviewLogs.toArray());
+  const logs = useLiveQuery(
+    () => db.reviewLogs.where('reviewedAt').aboveOrEqual(startOfDayMs()).toArray(),
+    []
+  );
   const settings = useLiveQuery(() => db.settings.get('default'));
 
   const [query, setQuery] = useState('');
